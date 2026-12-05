@@ -6,7 +6,7 @@ Part of the HankNDory skill (MIT). Checks the requirement format defined in
 `reference/design-doc-template.md`: EARS-shaped requirements with one
 `shall`, a `Because` reason, stable IDs, `Verify` blocks with `Expect`
 clauses, numeric `Expect` clauses with a range or bound and a source or an
-`(exact)` mark, and a 25-word-per-sentence cap. The rules follow the EARS
+`(exact)` mark, a 25-word-per-sentence cap, and the document's length limit. The rules follow the EARS
 requirement patterns and the Simplified Technical English
 principle that a specification is only useful when every reader understands
 it the same way. This implementation is original, standard-library Python.
@@ -71,6 +71,20 @@ VERIFY_RE = re.compile(
 HEADING_RE = re.compile(r"^\s*#{1,6}\s+(?P<title>.+?)\s*$")
 REQ_SECTION_RE = re.compile(r"^requirements and acceptance criteria", re.IGNORECASE)
 GLOSSARY_HEADING_RE = re.compile(r"^glossary\s*$", re.IGNORECASE)
+# The skill's Length limit: keep the design under 3,000 words, not counting the
+# Referenced files list. Every reviewer reads the whole document, so an oversized
+# one costs every round; a real crew spent 30 minutes on one critic run against a
+# 13.8k-word design and got no verdict at all.
+MAX_DOC_WORDS = 3000
+REFERENCED_HEADING_RE = re.compile(r"^\s*#{1,6}\s+referenced files\s*$", re.IGNORECASE)
+ANY_HEADING_RE = re.compile(r"^\s*#{1,6}\s+")
+STATUS_SECTION_RE = re.compile(r"^status\s*$", re.IGNORECASE)
+# An explicit grant only: the phrase must say the user allowed it. A Status
+# section often mentions the limit while recording history, and a loose match
+# would let any document opt itself out of the check.
+LONG_DESIGN_OK_RE = re.compile(
+    r"(?:long[- ]design|longer document)[^\n]{0,80}\b(?:approv(?:ed|al)|ok\b|allowed|granted)",
+    re.IGNORECASE)
 
 CODE_SPAN_RE = re.compile(r"`[^`]*`")
 # Same-character quote pairs only; an apostrophe preceded by a word
@@ -242,6 +256,8 @@ class Checker:
 
         flush()
 
+        self.check_doc_length()
+
         if not has_section:
             self.add(1, "missing-section", "warn",
                      'No "Requirements and acceptance criteria" section.')
@@ -259,6 +275,47 @@ class Checker:
         for req in requirements:
             self.check_requirement(req, seen_ids)
         return self.findings
+
+    # ---------- whole-document checks ----------
+
+    def check_doc_length(self):
+        """The Length limit counts the document body, not the Referenced files
+        list, which is a reading list rather than prose. A Status line granting a
+        long design silences the finding: the skill allows one when recorded."""
+        words = 0
+        in_referenced = False
+        in_status = False
+        granted = False
+        status_line = 1
+        for idx, raw in enumerate(self.lines, start=1):
+            if REFERENCED_HEADING_RE.match(raw):
+                in_referenced = True
+                in_status = False
+                continue
+            if ANY_HEADING_RE.match(raw):
+                in_referenced = False
+                title = HEADING_RE.match(raw)
+                in_status = bool(title and STATUS_SECTION_RE.match(title.group("title")))
+                if in_status:
+                    status_line = idx
+                continue
+            if in_referenced:
+                continue
+            if in_status and LONG_DESIGN_OK_RE.search(raw):
+                granted = True
+            words += len(raw.split())
+        if granted or words <= MAX_DOC_WORDS:
+            return
+        self.add(
+            status_line,
+            "over-length",
+            "warn",
+            f"The document is {words} words; the Length limit is "
+            f"{MAX_DOC_WORDS}, not counting Referenced files. Every reviewer "
+            "reads all of it, so an oversized document slows each round. Split "
+            "the feature, move history to the history file, or record the "
+            "user's explicit OK for a longer document in Status.",
+        )
 
     # ---------- per-requirement checks ----------
 
@@ -420,6 +477,23 @@ class Checker:
 
 
 SELF_TEST_DOCS = {
+    "overlength": (
+        "# Doc\n## Status\n- state: drafting\n"
+        "## Requirements and acceptance criteria\n"
+        "## Glossary\n## Design\n" + "word " * 3200
+    ),
+    "overlength-granted": (
+        "# Doc\n## Status\n- state: drafting\n"
+        "- long-design approval: the user OK'd a longer document\n"
+        "## Requirements and acceptance criteria\n"
+        "## Glossary\n## Design\n" + "word " * 3200
+    ),
+    "overlength-mentioned": (
+        "# Doc\n## Status\n- state: drafting\n"
+        "- v2 notes the length limit was raised\n"
+        "## Requirements and acceptance criteria\n"
+        "## Glossary\n## Design\n" + "word " * 3200
+    ),
     "clean": """# Doc
 ## Glossary
 - gateway, session.
@@ -499,6 +573,9 @@ SELF_TEST_EXPECT = {
     },
     "nosection": {"missing-section"},
     "noformat": {"no-requirements", "no-glossary"},
+    "overlength": {"over-length", "no-requirements"},
+    "overlength-granted": {"no-requirements"},
+    "overlength-mentioned": {"over-length", "no-requirements"},
 }
 
 

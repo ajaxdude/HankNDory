@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.20 (2026-12-05)
+
+The Length limit is now checked, and a silent gate is a signal rather than a wall.
+
+- **The Length limit is enforced.** `design-lint.py` reports `over-length` with the body word count, excluding the Referenced files list. A Status line recording the user's OK for a longer document clears it. The limit was stated in three places and checked in none, so a 13,843-word design passed every gate.
+- **A stall changes the instrument, not the clock.** A reviewer that returns no verdict did not fail, so the document is not revised on it, and the same run is not given a longer timeout. Cut the payload or move the gate to another model; two no-verdict runs at one version escalate to the user with both levers named.
+- **Findings travel verbatim.** The batch revise carries each blocking finding in the reviewer's own words, with its gate and file, instead of a line naming which gate failed.
+
 ## 2.19 (2026-11-18)
 
 The demo now has a presenter, not just an artifact.
