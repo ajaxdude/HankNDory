@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.21 (2026-12-06)
+
+A ship is evidence, and a pace is a table.
+
+- **Shipping is evidence.** Every claim in the close-out binds to a file, a command with its exit code, or a gate verdict at the shipped version; anything else is marked `inference` with what it rests on. An absent verdict is `not-measured`, a third verdict that ships only as a named gap. New reference: `reference/ship-evidence.md`.
+- **A fake cannot prove the product.** Evidence from a mock engine, a fixture port, or a `spikes/` path is refused for `pass`. The audit is one command: kill every fake, rerun the suite.
+- **The frozen design owns the criteria.** Acceptance criteria are read from the tagged bytes, re-hashed at ship time, so a crew cannot narrow the test set to what it measured. A document edited after its freeze refuses the ship.
+- **The attacker pass.** One seat answers, in writing, how this ship would pass if it were fake; the answer travels with the gaps.
+- **A pace is a table, not a label.** Every axis of a pace moves monotonically along yolo, fast, balanced, careful, and a test asserts the ordering. Two inversions were found this way: the fastest pace paid two submits for the gates the next pace ran in one, and a flat retry cap stopped the pace defined as never stopping.
+- **In-flight work is written down before it runs.** A gate wave goes to disk before dispatch and clears when it answers; a leftover wave becomes a `gate-error` plus the exact re-run command on the next boot. A run with no trace cannot be told apart from one that never started.
+- **An escalation needs a surface.** A question to the human with no inbox is silence; the status readout names every open question, in full. Harness notices are never counted as replies.
+- **Counts are reported exactly.** When the board tracks a subset of the findings, say each count and name the file that holds them all.
+
 ## 2.20 (2026-12-05)
 
 The Length limit is now checked, and a silent gate is a signal rather than a wall.

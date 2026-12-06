@@ -2,7 +2,7 @@
 
 **A structured design-validate-implement method for building software with AI coding agents, named for Pixar characters: Dory, Marlin, Crush, Bruce, Mr. Ray, Jacques, and Gill from *Finding Nemo*, and Hank and Bailey from its sequel, *Finding Dory*.**
 
-This is version 2.19. [CHANGELOG.md](./CHANGELOG.md) lists what changed in each version.
+This is version 2.21. [CHANGELOG.md](./CHANGELOG.md) lists what changed in each version.
 
 HankNDory is an **[Agent Skill](https://agentskills.io/specification)**: a `SKILL.md` file (plus supporting reference material) that an AI coding agent loads and follows as an explicit workflow, instead of designing and coding a feature in one continuous, memory-biased conversation. It exists to stop a common failure mode of AI-assisted development: an agent (and the human driving it) becoming anchored to unstated assumptions that only ever lived in one long chat, producing a design that looks solid in the room but falls apart the moment someone (or something) reads it cold.
 
@@ -131,9 +131,19 @@ The charter also sets the **pace**:
 | **Balanced** | a two-way design skips the pre-build pass; otherwise one fresh reviewer runs comprehension and critic, then a separate readiness check; two critic rounds | you approve, possibly through the digest |
 | **Careful** | a two-way design skips the pre-build pass; otherwise separate reviewers for each gate, clarity included; three critic rounds | you approve |
 
+**A pace is a table, not a label.** Four names are worth having only if every axis moves monotonically along them: gates, waves, critic rounds, retry caps, silence abort, gate timeout, seat wait, digest cadence, parallel streams, and the context fill at which a seat compacts. A pace whose name promises speed but whose timeouts match careful is decoration. Assert the ordering in a test, because it drifts: the fastest pace was found paying two submits for the gates the next pace ran in one, and a flat retry cap stopped the pace defined as never stopping. When a charter names a value, the charter wins; the pace fills only what it leaves silent.
+
 Anything on the skill's "Always standard" list (public APIs or schemas, auth, migrations or deletions of user or production data, billing, security boundaries, cross-team contracts) runs at careful pace unless the charter names it. Without a charter, everything runs at careful pace. At fast and yolo pace, reviewers run at Gill's and Hank's reasoning effort unless the charter asks for more.
 
 **Tooling note for the GitHub Copilot app:** task sub-agents there see the parent session's checkpoint titles and file list, so they can't be certified as fresh for a Dory review. Run each Dory reviewer as a new top-level session that doesn't pause for plan approval, and archive it once it returns. A sub-agent is fine for the mean code review, which doesn't need a blank memory.
+
+## Shipping is evidence
+
+A close-out is not a summary. It is a set of claims, and a claim is worth what it points at: a file, a command with its exit code, or a gate verdict at the version being shipped. A claim that binds to none of those is marked `inference` and carries what it rests on. A confident sentence is the cheapest thing a model writes, so reading it more carefully cannot tell it from a measured one, and a claim that must name a file can be checked without reading any justification.
+
+Every acceptance criterion ends as `pass`, `fail`, or `not-measured`. There is no fourth state: an absent verdict, an empty reply, or a timed-out instrument is `not-measured`, never `pass`, and a gap ships only as a named gap the user accepts in writing. A run against a mock engine, a fixture port, or a `spikes/` path says nothing about the shipped thing, so it cannot be the evidence for `pass`; the audit is to kill every fake and rerun the suite. The criteria come from the frozen document's own bytes, re-hashed at ship time, so the crew cannot narrow the test set to what it happened to measure. Before the close-out one seat answers in writing how this ship would pass if it were fake, and that answer travels with the gaps. See `reference/ship-evidence.md`.
+
+The same rule reaches backward: work in flight when the process dies leaves nothing behind unless it was written down first. A gate wave is written to disk before dispatch and cleared when it answers; a leftover wave becomes a `gate-error` plus the exact re-run command on the next boot. A run with no trace cannot be told apart from one that never started.
 
 ## The full lifecycle
 
@@ -260,6 +270,7 @@ HankNDory/
 - **`hankndory/reference/map-and-legs.md`**: two-way and one-way doors, the Map, and how each leg is designed, built, and reviewed.
 - **`hankndory/reference/marlin.md`**: the charter, how Marlin sorts decisions, the digest that replaces one-at-a-time questions, the plain-words rule with good and bad examples, Dory's update, demos, the retro, and starting all allowed work at once, in parallel.
 - **`hankndory/reference/one-off-checklist.md`**: the one-page checklist used instead of the design method for a one-off operation, such as a download or a one-time cleanup.
+- **`hankndory/reference/ship-evidence.md`**: how a close-out is written: claims bound to files, commands and gate verdicts, the three verdicts, why a fake cannot prove the product, the frozen criteria that stop a narrowing ratchet, the attacker pass, and what must be written down before work runs.
 - **`hankndory/reference/plain-speech-checklist.md`**: the checklist Gill applies to prose sections at the end of Phase 2, adapted from the [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md) skill for design-document writing.
 - **`hankndory/tools/design-lint.py`**: a standard-library checker for a design document's `Requirements and acceptance criteria` section: one `shall` per requirement in an EARS-shaped sentence with a `Because` reason, stable requirement and Verify IDs, `Verify` blocks whose `Expect` clauses each name one observation, and vague words, sentence length, and numbers with bounds and sources inside `Expect` clauses. Gill's pre-flight scan runs it on every candidate commit; false findings are reported, never satisfied by renaming a thing. `python3 tools/design-lint.py --self-test` checks the checker itself.
 - **`hankndory/`** is deliberately nested one level below the repository root (rather than living at the root itself) because `gh skill` and several other skill-discovery tools only scan for `*/SKILL.md`, not a `SKILL.md` at the very top of a repository.
