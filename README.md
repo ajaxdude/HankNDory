@@ -22,9 +22,11 @@ Agile avoids big up-front design because requirements change once people see wor
 - **The Map, then the waypoints.** Before building, the design is a Map: the problem, the goals, the promises that hold across the whole build, and the waypoints in order, each one line long, with only the first waypoint in full. Each later waypoint is detailed when it starts, using what the last waypoint taught. The Map is not the charter. The charter says how the voyage is run; the Map says what is being built.
 - **Requirements are checkable prose.** Each requirement states one obligation in a fixed sentence shape, with the reason beside it; each verification clause names one observable outcome; Ray's tests, Bruce's review, and a linter read the same IDs. Every number in a design carries its evidence, or it does not go in.
 - **A demo at every milestone.** You see working software, not only documents: a URL, screenshot, or recording, what works now, how to try it, the checks that pass, the choices made, and what comes next. A demo without an artifact is not a demo. The next waypoint starts without waiting for you, unless the charter says that demo should wait for your reaction.
+- **Demo proof names the landed commit.** Run the product check on the exact commit reviewed and merged. Where the harness can sign the receipt, keep that signed proof. An unsigned report is not signed proof, and a research result alone never counts as a product demo.
 - **One character presents each demo.** The presenter is chosen by the product: Hank for code, Gill for architecture, Dory for design, Ray for tests, Bailey for measurement, Bruce for security, Crush for operations, Jacques for streams, Marlin for coordination. It speaks in half a page, in your chat pane, and explains the choices and tradeoffs.
 - **The product contract comes before the document.** For anything a person will see or use, you agree on the reference and the reject conditions first, then the crew builds a playable slice before detailing internals. When you are absent or the pace is yolo, every seat joins a demo council that chooses the next user-visible outcome.
-- **A retro when the voyage ends.** Three to six plain lines on what went well, what slowed it down, and what to change next time, including in the method itself.
+- **Rehearse before a long voyage.** Run a short shakedown on the same setup and brief. Write the GO checks before launch, stop on the first miss, and start the long voyage only on recorded evidence that the checks passed.
+- **A retro when the voyage ends.** Three to six plain lines on what worked, which delays cost how many minutes, and what to try next. Use the event log for timing, say what was not measured, and label suspected causes as inference.
 
 ### The crew
 
@@ -279,6 +281,20 @@ HankNDory/
 ## Why this matters in practice
 
 The method's core discipline is simple to state and easy to skip under time pressure: **a design is not done because the room agrees on it; it is done because a stranger with no memory of the room can read it and build the right thing.** Gill brings the context and the caution. Dory brings the amnesia that keeps everyone honest. Marlin keeps everyone swimming toward Nemo. Crush keeps the shared lanes clear and the whole board in view. Ray, Bruce, Bailey, and Jacques test, attack, measure, and watch what gets built.
+
+## Publishing a release
+
+1. Update the version in the README and in the skill's title and metadata. Add
+   the release notes to [CHANGELOG.md](CHANGELOG.md). Check the skill and
+   get the exact change reviewed against the current `main`.
+2. Connect to Fedora2 by SSH and use its signed-in `ajaxdude` GitHub CLI
+   account for the HTTPS Git remote, `https://github.com/ajaxdude/HankNDory.git`.
+   Push the reviewed commit to `main` and the `v<version>` tag to GitHub. Put the
+   tag on the exact release commit, not whatever happens to be at `main` later.
+3. Use `git ls-remote` against that GitHub URL to verify `main` and the tag
+   (the peeled commit for an annotated tag). Publish the GitHub release from
+   the matching changelog entry. Never force-push or put secrets in commits,
+   tags, or release notes.
 
 ## License
 
