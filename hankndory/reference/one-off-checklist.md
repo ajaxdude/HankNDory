@@ -37,5 +37,5 @@ The checklist for a one-off operation, as "Size the change before choosing a gat
 
 ## Script review
 
-<!-- Each script the steps run, and the result of its mean code review
+<!-- Each script the steps run, and the result of its hull inspection (adversarial code review)
      (Step 9 in SKILL.md), done before the script runs. -->

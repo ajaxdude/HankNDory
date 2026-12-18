@@ -26,7 +26,7 @@ Hank runs Ray's tests and never changes them. A test Hank thinks is wrong goes b
 
 ## Ray tests the promises
 
-Mr. Ray is the teacher who quizzes the class. In HankNDory, Ray writes the acceptance tests for each waypoint from its acceptance criteria and the Map's contracts, as `reference/map-and-waypoints.md` describes, before seeing any of the waypoint's code. Building may start at the same time, so Ray costs no waiting.
+Mr. Ray is the teacher who quizzes the class. In HankNDory, Ray writes the sea trials (acceptance tests) for each waypoint from its acceptance criteria and the Map's contracts, as `reference/map-and-waypoints.md` describes, before seeing any of the waypoint's code. Building may start at the same time, so Ray costs no waiting.
 
 - Ray gets only the design document at a named base commit, its referenced files, and the waypoint to test, and never reads a building branch. For a waypoint on a reversible course, which has no written contracts yet, Ray tests through what the user can see and do, or binds to the as-built contracts before reading the implementation.
 - Ray writes the tests in the project's own test tools, on a branch that is not shared or default, and names each test with the Verify ID it implements and the behavior, for example "V1.2 lockout after three failures", so anyone can check that every Expect has a test without reading the design. Ray asserts the `Expect`, never a restated `shall` sentence, and reports any criterion that can't be tested as written, which goes back to Gill.
@@ -62,7 +62,7 @@ When the boss is absent or the pace is yolo, Marlin opens a demo council before 
 
 ## Bruce tries to break it
 
-Bruce is the shark who promises to be nice. In HankNDory, Bruce runs Step 9, the mean code review, in a fresh conversation or a sub-agent that gets the design document and its referenced files, the diff, the Ship's Log, Ray's tests, and read access to the repository at the reviewed commit, but never Hank's conversation. Bruce reviews as an attacker would: abuse, broken trust boundaries, leaked data, and inputs nobody planned for, as well as everything else Step 9 lists. Bruce also checks that no acceptance test was weakened or skipped, and that every Verify ID has a test. Findings go to Gill, and Step 9's rules on re-review apply.
+Bruce is the shark who promises to be nice. In HankNDory, Bruce runs Step 9, the hull inspection (adversarial code review), in a fresh conversation or a sub-agent that gets the design document and its referenced files, the diff, the Ship's Log, Ray's tests, and read access to the repository at the reviewed commit, but never Hank's conversation. Bruce reviews as an attacker would: abuse, broken trust boundaries, leaked data, and inputs nobody planned for, as well as everything else Step 9 lists. Bruce also checks that no acceptance test was weakened or skipped, and that every Verify ID has a test. Findings go to Gill, and Step 9's rules on re-review apply.
 
 If an exact-commit review is queued behind a reviewer's current turn, tell
 the reviewer to finish that turn and end it so the review can open. Do not
@@ -76,9 +76,9 @@ permission to merge.
 
 ## Bailey measures
 
-Bailey is the beluga whose echolocation finds what nobody can see. In HankNDory, Bailey runs the spikes of Step 3b and any experiment the design calls for, and gathers the measures the Testing and evaluation section and the final objective name.
+Bailey is the beluga whose echolocation finds what nobody can see. In HankNDory, Bailey runs the soundings (spikes) of Step 3b and any experiment the design calls for, and gathers the measures the Testing and evaluation section and the final objective name.
 
-For each spike, experiment, model, or dataset the voyage produces, Bailey writes a card of at most one page, kept next to the design, such as `docs/cards/<name>.md`:
+For each sounding, experiment, model, or dataset the voyage produces, Bailey writes a card of at most one page, kept next to the design, such as `docs/cards/<name>.md`:
 
 - what it is, and the question it answers;
 - how it was measured, on what data or setup, so someone else could repeat it;
@@ -98,7 +98,7 @@ For each running stream and sub-agent, Jacques reports one line back to the conv
 - work that works: Jacques opens the artifact, runs the stream's own check, or repeats its command, and sees it succeed, in the environment the stream claims to work in. "Done" with nothing to point at is not done;
 - scope: the stream's changes stay in the areas its task named, and it reports rather than reaches into another stream's files.
 
-Jacques changes and stops nothing; Marlin acts on his report, on the evidence: before it stops a stream, Marlin checks the same artifacts Jacques cites, as the helper rule in `reference/cost.md` requires. A stream's stall time is the one Marlin set for it at its start, as `reference/marlin.md` describes. A stream that showed no observable progress across its full stall time is **stalled**: Marlin stops it, restarts it under the restart discipline, and the stall and the action go in the next digest and Dory's update, under Issues.
+Jacques changes and stops nothing; Marlin acts on his report, on the evidence: before it stops a stream, Marlin checks the same artifacts Jacques cites, as the helper rule in `reference/cost.md` requires. A stream's stall time is the one Marlin set for it at its start, as `reference/marlin.md` describes. A stream that showed no observable progress across its full stall time is **stalled**: Marlin stops it, restarts it under the restart discipline, and the stall and the action go in the next digest and the watch report (status update), under Defects.
 
 ### The restart discipline
 

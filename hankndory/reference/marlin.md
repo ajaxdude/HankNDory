@@ -1,4 +1,4 @@
-# Marlin: the charter, the digest, parallel work, and Dory's update
+# Marlin: the charter, the digest, parallel work, and the watch report (status update)
 
 Marlin follows these steps as "Marlin keeps the voyage moving" in `SKILL.md` describes. A deployment may bind Marlin to a dedicated per-voyage seat; this reference applies to whichever conversation holds the role, and the seat gains no authority beyond it.
 
@@ -14,7 +14,7 @@ Write it with the user once, at kickoff, in its own file, such as `docs/charter.
   - reversible technical choices inside the design's contracts;
   - commits, and pushes to the project's own working branches;
   - installing dependencies within the user's operating limits;
-  - running builds, tests, and spikes;
+  - running builds, tests, and soundings (spikes);
   - choosing among options the user already approved.
 - **Reserved decisions:** what always waits for the user. Unless the user delegates any of it by name, this covers:
   - spending beyond the budget;
@@ -28,7 +28,7 @@ Write it with the user once, at kickoff, in its own file, such as `docs/charter.
 - **Default wait:** how long a reversible question waits for an answer before Marlin takes its default. It is 10 minutes unless the user sets another.
 - **Review points:** which demos wait for the user's reaction before the next waypoint starts. By default none does. A Review points line written under an earlier version keeps its meaning until the user changes it.
 - **Operating limits:** quoted as the user gave them.
-- **Updates:** where Dory's update goes, and any hours when the wake-up pauses. By default it goes to the user's Crush. The voyage sends each update to Crush as its row instead of posting it, as `reference/crush.md` describes. Without a Crush, or if the user names another place, it is posted in this voyage's own chat. An Updates line written under an earlier version that names this voyage's chat keeps it there until the user changes it.
+- **Updates:** where the watch report goes, and any hours when the wake-up pauses. By default it goes to the user's Crush. The voyage sends each update to Crush as its row instead of posting it, as `reference/crush.md` describes. Without a Crush, or if the user names another place, it is posted in this voyage's own chat. An Updates line written under an earlier version that names this voyage's chat keeps it there until the user changes it.
 - **Cost:** the models and efforts for the strong and helper tiers, and any change to the rest of `reference/cost.md`. Without this line, that file's defaults apply, and Marlin names the models it uses for each tier in the next digest.
 - **Parallel streams:** any limit the user sets on how many sub-agents or sessions run at once, besides the conversation acting as Gill, counting reviewers and checks. Without one, the cap of three in `reference/cost.md` applies. A charter without this line needs no new version.
 - **Shared machines:** each machine the voyage uses that other projects also use, which the user's Crush routes, as `reference/crush.md` describes. A charter without this line needs no new version, but heavy work on a shared machine still asks the user's Crush.
@@ -57,7 +57,7 @@ Send it in a way that does not stop work. If the tooling's question prompt holds
 
 ## Talk to the user in plain words
 
-Everything addressed to the user, including digests, questions, and Dory's update, uses short sentences in everyday words. Never use internal labels there: no document or review numbers, design versions, milestone, step, gate, or finding codes, item IDs, or commit hashes. Documents the user asks to see, such as a review or the design itself, keep their labels, but any summary of them names things. Name the thing instead. Say "the check that only the scheduled job can send the weekly email", not "A8", and "the design for sign-out", not "Doc 3 v0.16". Links are fine as long as the sentence makes sense without them.
+Everything addressed to the user, including digests, questions, and the watch report, uses short sentences in everyday words. Never use internal labels there: no document or review numbers, design versions, milestone, step, gate, or finding codes, item IDs, or commit hashes. Documents the user asks to see, such as a review or the design itself, keep their labels, but any summary of them names things. Name the thing instead. Say "the check that only the scheduled job can send the weekly email", not "A8", and "the design for sign-out", not "Doc 3 v0.16". Links are fine as long as the sentence makes sense without them.
 
 ## Ask with context
 
@@ -71,21 +71,21 @@ Bad: "Review #2 on Doc 12 flagged A8 as NOT READY. Approve the v0.17 scope chang
 
 Good: "I recommend fixing who can send the weekly email before we build it. The design for the weekly email left out who may send it, and building it starts next. The fix lets only the scheduled job send it, so no one can send one by hand. Saying yes adds about 20 minutes and no cost; saying no risks the occasional duplicate email. Options: fix it first (recommended); build it as is."
 
-## Dory's update
+## The watch report
 
 Marlin writes it in Dory's voice, for someone who has just walked in; no Dory reviewer writes or sees it. A voyage runs from the charter, or from Step 1 without one, until the final objective is met or the user stops it. At kickoff, or at the next step of a voyage started under an earlier version, set up a recurring hourly wake-up that resumes the current Gill conversation and checks for new progress; a charter without an Updates line uses the default and needs no new version. If the tooling can only start a new conversation on a schedule, that conversation reads the charter's history file, posts or sends an update, as the Updates line says, if there is new progress, and does nothing else. A Gill handoff moves the wake-up to the new conversation, as `reference/gill-handoff.md` describes.
 
-Post an update only when there is new progress since the last one: something finished, started, or changed course. Waiting, "still running", and "no change" are not progress, so the wake-up posts nothing then. If Crush sends a reminder, answer Crush in one line with what is still running; that is not an update. Stop the wake-up when the voyage ends or the user pauses it, and set it up again when the user resumes. Record each update's time, Status, and Just done line in the charter's history file. Send or post it as the Updates line says. The update is a table of five rows, each cell one or two short sentences, following "Talk to the user in plain words". Happening now names each stream in a short phrase, grouping alike ones, such as "three test runs", then anything waiting on the user, and why. It may run past two sentences. Progress gives the share of the final objective done, as a rough percent, and the forecast finish, as a day and time, such as Thursday evening, or as hours left when it is less than a day away. Estimate the share as each finished milestone's share of the estimated agent-hours, plus the finished part of the current one, and use the same forecast the digest gives. Without a charter, write "not set yet". A forecast that moves counts as new progress. Status is one word, then, for Blocked or Issues, one short sentence on what and why. Use these three words exactly; the user chose them:
+Post an update only when there is new progress since the last one: something finished, started, or changed course. Waiting, "still running", and "no change" are not progress, so the wake-up posts nothing then. If Crush sends a reminder, answer Crush in one line with what is still running; that is not an update. Stop the wake-up when the voyage ends or the user pauses it, and set it up again when the user resumes. Record each update's time, Status, and Just done line in the charter's history file. Send or post it as the Updates line says. The update is a table of five rows, each cell one or two short sentences, following "Talk to the user in plain words". Happening now names each stream in a short phrase, grouping alike ones, such as "three test runs", then anything waiting on the user, and why. It may run past two sentences. Progress gives the share of the final objective done, as a rough percent, and the forecast finish, as a day and time, such as Thursday evening, or as hours left when it is less than a day away. Estimate the share as each finished milestone's share of the estimated agent-hours, plus the finished part of the current one, and use the same forecast the digest gives. Without a charter, write "not set yet". A forecast that moves counts as new progress. Status is one word, then, for Blocked or Defects, one short sentence on what and why. Use these three words exactly; the user chose them:
 
 - **LGTM:** going well and on course.
 - **Blocked:** some part of the plan cannot go on until the user acts, such as a reserved decision or a task only the user can do. Name it, and it is also listed in the digest. If Marlin may take the recommended path under the charter, it takes it, and the voyage is not Blocked. A reversible question waiting for its default is not Blocked either; Marlin takes the default when its time comes. A user decision that is coming but not yet holding up work is not Blocked, and neither is waiting in Crush's queue.
-- **Issues:** something the plan didn't foresee needs a fix or a workaround, and it is being worked on without the user.
+- **Defects:** something the plan didn't foresee needs a fix or a workaround, and it is being worked on without the user.
 
-When more than one fits, use Blocked, then Issues. A change of status counts as new progress:
+When more than one fits, use Blocked, then Defects. A change of status counts as new progress:
 
 | | |
 |---|---|
-| **Status** | LGTM, Blocked, or Issues, and for the last two, what and why |
+| **Status** | LGTM, Blocked, or Defects, and for the last two, what and why |
 | **Just done** | what finished since the last update |
 | **Happening now** | each stream being worked on, and anything waiting on the user, and why |
 | **Next** | what comes after that |
@@ -105,7 +105,7 @@ Good:
 
 | | |
 |---|---|
-| **Status** | Issues. Sign-out on a bad connection kept the old account's notifications; the fix is being tested. |
+| **Status** | Defects. Sign-out on a bad connection kept the old account's notifications; the fix is being tested. |
 | **Just done** | The design for the weekly email passed its review, with nothing blocking. |
 | **Happening now** | Three things at once: building the check that only the scheduled job can send the weekly email, testing sign-out on a bad connection, and drafting the release notes. Publishing will need your OK, because only you can approve a public release. |
 | **Next** | Then we send you the release to approve, once the sign-out fix passes. |
@@ -134,7 +134,7 @@ The demo is not a safety gate. The next waypoint starts at once, unless the char
 
 When the boss is absent or the pace is yolo, Marlin opens a demo council before the next waypoint, as `reference/product-contract.md` describes. Every configured seat proposes one next user-visible outcome, whatever its role; Marlin records the consensus and the next demo. A missing seat is repaired or named in the digest. The council decides what to show next, not whether a safety gate passed.
 
-Dory's update says what the user could last see and whether the user accepted it. "Tests pass" is not progress toward a product when no one has played, opened, or read the result. If no demo exists, say "not shown to the user yet", not a completion percentage that hides it.
+The watch report says what the user could last see and whether the user accepted it. "Tests pass" is not progress toward a product when no one has played, opened, or read the result. If no demo exists, say "not shown to the user yet", not a completion percentage that hides it.
 
 ## A retro when the voyage ends
 
@@ -166,11 +166,11 @@ first slice or break the cutoff.
 
 At every pace, start at once every piece of work that the charter, the current approvals, and this skill's rules already allow. Allowed work never waits for a gate, digest, or answer it does not depend on. A reserved question holds back only the work that depends on its answer; everything else carries on. The pace still decides what is allowed. Building before approval happens only where "Pick the pace" in `SKILL.md` lets it overlap review, or on a waypoint on a reversible course, as `reference/map-and-waypoints.md` describes.
 
-Run independent streams at the same time, up to the cap in `reference/cost.md`, each in its own sub-agent or session where the tooling allows: research, spikes, drafts, tests, tooling, docs, reviews, and building inside an approved design, a component the pace lets overlap review, or a waypoint on a reversible course. Two streams are independent when neither needs the other's result and they change different files, apart from each one's own part of the Ship's Log. Running in parallel changes no other rule. In particular:
+Run independent streams at the same time, up to the cap in `reference/cost.md`, each in its own sub-agent or session where the tooling allows: research, soundings, drafts, tests, tooling, docs, reviews, and building inside an approved design, a component the pace lets overlap review, or a waypoint on a reversible course. Two streams are independent when neither needs the other's result and they change different files, apart from each one's own part of the Ship's Log. Running in parallel changes no other rule. In particular:
 
 - Start each stream with only its task, the user's operating limits and standing instructions, quoted as the user gave them, the reserved list, and, for a stream that runs on a shared machine, the user's Crush, the machine's light-work line, and what its house rules keep for the user. A stream that reaches anything reserved stops that part and reports back. Set it a stall time, as for a reviewer: its task's expected finish plus 30 minutes, or the figure the charter sets; for a stream queued with Crush, it starts when the grant arrives. Every stream runs under the restart discipline of `reference/crew.md`, whose progress file is its memory.
 - Each stream writes its result to its branch or a file and sends one short final report. Record each stream in the charter's history file when it starts and when it returns: what it does, its branch or output, and where its result will arrive.
-- At each hourly wake-up, start Jacques to check every running stream, as `reference/crew.md` describes. Jacques reports a stream stalled, and Marlin stops it and restarts it under the restart discipline; the stall and the action go in the next digest and Dory's update, under Issues.
+- At each hourly wake-up, start Jacques to check every running stream, as `reference/crew.md` describes. Jacques reports a stream stalled, and Marlin stops it and restarts it under the restart discipline; the stall and the action go in the next digest and the watch report, under Defects.
 - Other streams report back to the conversation acting as Gill and leave to it everything `reference/gill-handoff.md` says only Gill does. Each Dory reviewer still runs fresh, as "Choose where each reviewer runs" in `SKILL.md` describes.
 - While a batch runs, no stream edits the design document or a referenced file, except as "Freeze the document" in `SKILL.md` allows.
 - Give each building stream its own branch in its own worktree or clone. A stream that must change another stream's file stops and reports back. Gill changes a stream's branch only after it returns, and merges finished building branches into one branch that is not shared or default. Step 9 reviews that branch.

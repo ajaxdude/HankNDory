@@ -27,7 +27,7 @@ Waypoints, formerly called legs, are milestones reached with a demo. Call the wo
 - **Committed course:** run Gill's checks on the new section, then one review of Steps 6 and 7 scoped to that waypoint, reading the rest of the document for context, in the pace's reviewer layout: a scoped `dory-pass`, or separate reviewers at careful pace. Its critic rounds follow Step 6's limit for a waypoint. Build once the review has no blocking finding, Step 7 says `READY`, and the waypoint is approved as "Pick the pace" says: by the charter at light or fast pace, otherwise explicitly by the user. Record the approval under Human approval with the waypoint's name. A waypoint that touches anything under "Always standard" needs the charter to name that item, or the user's explicit approval of that waypoint.
 - **Reversible course:** Hank starts building at once, at every pace, on a branch that is not shared or default, from the Map's line for the waypoint and its acceptance criteria. When the waypoint is built, Gill writes its section as built, and Bruce's code review checks the code against it and the Map. The Map's approval covers it while it stays inside the Map's contracts and the charter.
 
-Nothing merges into a shared or default branch, or deploys, until the Map is approved, the waypoint's acceptance tests pass, and its Step 9 review is clean. Merging stays reserved unless the charter delegates it.
+Nothing merges into a shared or default branch, or deploys, until the Map is approved, the waypoint's sea trials (acceptance tests) pass, and its Step 9 review is clean. Merging stays reserved unless the charter delegates it.
 
 When a waypoint is reached, shrink its section to what later waypoints rely on, and move the rest to the Ship's Log, except decisions, which stay in the Decision log, so the document stays within the "Length limit". A design that never defined milestones counts as one waypoint on a committed course, unless `Status` records otherwise.
 
@@ -35,7 +35,7 @@ When a waypoint is reached, shrink its section to what later waypoints rely on, 
 
 ## A change with only reversible courses
 
-When every waypoint is on a reversible course, the Map is short: Product contract for user-facing work, Problem, Goals and non-goals, Requirements and acceptance criteria, and the contracts others rely on, with every other section "Not applicable yet". No Dory pass runs before building. Building and Ray's acceptance tests start at once. Once built, Gill completes the document as built, and one `dory-pass` under light-pace rules reviews it while Bruce reviews the code, at the same time. Approval then comes after building and approves merging, given by the user, or by the charter at light or fast pace.
+When every waypoint is on a reversible course, the Map is short: Product contract for user-facing work, Problem, Goals and non-goals, Requirements and acceptance criteria, and the contracts others rely on, with every other section "Not applicable yet". No Dory pass runs before building. Building and Ray's sea trials start at once. Once built, Gill completes the document as built, and one `dory-pass` under light-pace rules reviews it while Bruce reviews the code, at the same time. Approval then comes after building and approves merging, given by the user, or by the charter at light or fast pace.
 
 This is the default for a greenfield user-facing product whose first waypoint is a playable slice. Running a full document gate before that slice exists is a method violation, not rigor.
 

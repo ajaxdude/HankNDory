@@ -8,7 +8,7 @@ metadata:
 
 # HankNDory 2.24: The Hank & Dory Method
 
-Named for the fish who forgets everything yet still finds her way by trusting what is written down. Use a context-rich **Gill phase** to co-design a feature and create its source-of-truth design document. Gill has the whole tank mapped out and refuses to move until the plan is sound. Use independent, context-free **Dory phases** to test whether that document is complete, critical, and implementation-ready on its own. Dory has no memory of the Gill conversation and must trust only what is written down. A **Hank** role builds what the design promises: the septopus who carries the plan out with his own hands, from the document alone, because he never saw the design conversation. A **Marlin** role keeps the whole voyage moving toward Nemo, the final objective the user sets. It starts all allowed work at once, in parallel, up to three at a time by default, and never waits on the user for anything the user has delegated. A **Crush** role routes heavy work onto the machines the user shares across projects, and gathers every voyage's updates into one report, posted every hour, quiet or not. **Ray** writes acceptance tests from the design's promises, **Bruce** runs the mean code review as an attacker would, **Bailey** runs spikes and experiments and measures the results, and **Jacques** the cleaner shrimp checks every running stream, and catches a stall before it eats hours, as `reference/crew.md` describes. Design first what is hard to undo, and build first what is easy to undo, as `reference/map-and-waypoints.md` describes.
+Named for the fish who forgets everything yet still finds her way by trusting what is written down. Use a context-rich **Gill phase** to co-design a feature and create its source-of-truth design document. Gill has the whole tank mapped out and refuses to move until the plan is sound. Use independent, context-free **Dory phases** to test whether that document is complete, critical, and implementation-ready on its own. Dory has no memory of the Gill conversation and must trust only what is written down. A **Hank** role builds what the design promises: the septopus who carries the plan out with his own hands, from the document alone, because he never saw the design conversation. A **Marlin** role keeps the whole voyage moving toward Nemo, the final objective the user sets. It starts all allowed work at once, in parallel, up to three at a time by default, and never waits on the user for anything the user has delegated. A **Crush** role routes heavy work onto the machines the user shares across projects, and gathers every voyage's updates into one report, posted every hour, quiet or not. **Ray** writes the sea trials (acceptance tests) from the design's promises, **Bruce** runs the hull inspection (adversarial code review) as an attacker would, **Bailey** runs soundings (spikes) and experiments and measures the results, and **Jacques** the cleaner shrimp checks every running stream, and catches a stall before it eats hours, as `reference/crew.md` describes. Design first what is hard to undo, and build first what is easy to undo, as `reference/map-and-waypoints.md` describes.
 
 ## Core rules
 
@@ -44,7 +44,7 @@ Choose one mode from the user's request and current repository state:
 - **dory-readiness**: decide whether the design contains everything needed for a first-pass implementation.
 - **dory-pass**: at balanced, fast, or yolo pace, run the Dory steps that "Pick the pace" names, in one fresh conversation.
 - **implementation**: as Hank, implement from a validated and approved design document, or build a waypoint on a reversible course first, as `reference/map-and-waypoints.md` describes.
-- **acceptance-tests**: as Ray, write a waypoint's acceptance tests from the design alone, following `reference/crew.md`.
+- **acceptance-tests**: as Ray, write a waypoint's sea trials from the design alone, following `reference/crew.md`.
 - **mean-review**: as Bruce, perform a severe but actionable code review against the approved design or a one-off operation's checklist.
 - **stream-check**: as Jacques, run as a stream that checks every running stream and sub-agent against observable evidence, following the Jacques section of `reference/crew.md`; it reports no phase or gate.
 - **bootstrap-context**: create a hierarchy of repository README files through bottom-up recursive summarization, following `reference/bootstrap-context.md`.
@@ -63,9 +63,9 @@ Before starting a mode, classify the requested work and use the lightest tier th
 
 **Always standard**: work that touches public APIs or schemas, authentication or authorization, migrations or deletions of user or production data, billing, security boundaries, or cross-team or cross-repository contracts. Deleting files the user explicitly approved deleting, or the project's own generated or temporary files, is not on this list unless those files hold user or production data.
 
-For a trivial change, skip the full Gill/Dory cycle: make the change directly, add or update tests, and record in the commit or PR what was changed and why full design rigor was unnecessary. Still perform the mean code review (Step 9) before calling it done.
+For a trivial change, skip the full Gill/Dory cycle: make the change directly, add or update tests, and record in the commit or PR what was changed and why full design rigor was unnecessary. Still perform the hull inspection (Step 9) before calling it done.
 
-For a one-off operation, skip the design method. Fill in a copy of `reference/one-off-checklist.md` in this skill, a one-page checklist of steps, checks, stop conditions, and undo. Run the mean code review (Step 9) on any script it uses before that script runs, then work through the checklist. If the operation turns out to leave code to maintain or to need anything under "Always standard", stop and reclassify it.
+For a one-off operation, skip the design method. Fill in a copy of `reference/one-off-checklist.md` in this skill, a one-page checklist of steps, checks, stop conditions, and undo. Run the hull inspection (Step 9) on any script it uses before that script runs, then work through the checklist. If the operation turns out to leave code to maintain or to need anything under "Always standard", stop and reclassify it.
 
 For a standard change, run the full method starting at `new-feature-hank`.
 
@@ -129,11 +129,11 @@ This version applies in full to new design documents. A design started under an 
 
 Marlin crossed an ocean to find Nemo and never stopped to wait. Marlin is a role. A deployment may play it from the conversation acting as Gill, or bind it to a dedicated per-voyage seat. A dedicated Marlin seat is a coordination surface: it reads the charter, board and capacity, proposes roster changes, writes the digest and leaves deterministic checks to the harness. It never designs, builds, approves a design, grants a lease or merges. Marlin keeps the work moving toward the final objective, following `reference/marlin.md` in this skill:
 
-- Set the charter with the user once, at kickoff: the final objective, milestones, deadline, budget, pace, the decisions Marlin makes alone, the decisions reserved for the user, what the user accepts as built, the default wait, review points, operating limits, any limit on parallel streams, the cost policy, the shared machines, the backup remote, and where Dory's update goes. Only the user changes it.
+- Set the charter with the user once, at kickoff: the final objective, milestones, deadline, budget, pace, the decisions Marlin makes alone, the decisions reserved for the user, what the user accepts as built, the default wait, review points, operating limits, any limit on parallel streams, the cost policy, the shared machines, the backup remote, and where the watch report (status update) goes. Only the user changes it.
 - Before a long voyage, qualify its exact setup and brief in a short rehearsal. Start the long voyage only on GO, as `reference/shakedown.md` describes.
 - Sort each decision as delegated, reversible, or reserved. Decide a delegated one, take a reversible one's default when its wait runs out, and wait only for a reserved one.
 - Ask through one digest at a time, in a way that does not stop work, and meanwhile start everything allowed at once, in parallel, as `reference/marlin.md` describes. Give every question its recommendation first, then two to four plain sentences of context: what it is, why it needs deciding now, and what each option changes for the user.
-- Send or post Dory's update, a table with a Status row (LGTM, Blocked, or Issues), what was just done, what is happening now in each stream, what comes next, and the share done with the forecast finish, only when there is new progress; an hourly wake-up checks, and waiting is not progress. Write everything addressed to the user in plain words, naming things instead of using internal labels. Open each digest with where the voyage stands, and escalate as soon as the deadline or budget is at risk. Back up at every gate, send a demo artifact at every milestone, and write a retro when the voyage ends, as `reference/marlin.md` describes. A demo without an artifact is not a demo. When the boss is absent or the pace is yolo, open a demo council before the next waypoint, as `reference/product-contract.md` describes. At kickoff, make sure the user's one Crush exists, creating it if not. Crush gathers every voyage's updates into one report for the user, and heavy work on a shared machine is booked through it, as `reference/crush.md` describes.
+- Send or post the watch report, a table with a Status row (LGTM, Blocked, or Defects), what was just done, what is happening now in each stream, what comes next, and the share done with the forecast finish, only when there is new progress; an hourly wake-up checks, and waiting is not progress. Write everything addressed to the user in plain words, naming things instead of using internal labels. Open each digest with where the voyage stands, and escalate as soon as the deadline or budget is at risk. Back up at every gate, send a demo artifact at every milestone, and write a retro when the voyage ends, as `reference/marlin.md` describes. A demo without an artifact is not a demo. When the boss is absent or the pace is yolo, open a demo council before the next waypoint, as `reference/product-contract.md` describes. At kickoff, make sure the user's one Crush exists, creating it if not. Crush gathers every voyage's updates into one report for the user, and heavy work on a shared machine is booked through it, as `reference/crush.md` describes.
 - Start Jacques at each hourly wake-up to check every running stream, and act on his report, as `reference/crew.md` describes.
 
 ## Deployment seats and prompts
@@ -148,7 +148,7 @@ A yolo deployment keeps every required seat standing: a missing seat is repaired
 
 ## Pick the pace
 
-The charter sets each design's pace. Set the charter before Step 1 of a standard change, or record in Status that the user declined one. A design that touches any "Always standard" item runs at careful pace as a whole unless the charter names that item and gives it a faster pace; a pace set for all work does not name it. Without a charter, use careful pace, delegate nothing beyond this skill's own rules, and let no question take a default; questions still go in a digest that does not stop other work, allowed work still starts at once and in parallel, and Dory's update still goes to the chat the user reads.
+The charter sets each design's pace. Set the charter before Step 1 of a standard change, or record in Status that the user declined one. A design that touches any "Always standard" item runs at careful pace as a whole unless the charter names that item and gives it a faster pace; a pace set for all work does not name it. Without a charter, use careful pace, delegate nothing beyond this skill's own rules, and let no question take a default; questions still go in a digest that does not stop other work, allowed work still starts at once and in parallel, and the watch report still goes to the chat the user reads.
 
 | | Yolo | Fast | Balanced | Careful |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@ The charter sets each design's pace. Set the charter before Step 1 of a standard
 
 When building overlaps review, and while the design stays inside the charter, building may start as soon as a `dory-pass` returns, on its own branch, on any component that no blocking finding, Step 5/5b gap, or Step 7 item touches, while Gill revises and the next pass runs. Nothing built this way merges into a shared branch or deploys until the design is approved and Step 9 is clean. If a revision then changes that component's contracts, rework it as Step 8 describes. At every pace, a waypoint on a reversible course is built before approval, as `reference/map-and-waypoints.md` describes.
 
-Yolo is the pace for a voyage nobody will supervise: the charter approves once the pass closes, the pass runs Steps 5 and 6, Step 7 joins it for any design that may contain a committed course, and a critic `FAIL` revises and reruns with no round cap and no escalation, its rounds reported in the digest. Step 9 and the acceptance tests still gate the work, so yolo shortens the design loop, never the safety net. Readiness is a blast-radius gate: Status `risk: two-way` skips Step 7 at yolo and fast, because a pure design on a reversible course is cheap to undo; an absent line defaults to `risk: one-way` (committed course). Privileged blockers at yolo use a home-scoped guard the user arms once (in pimp, `pimp sudo arm --for 8h`): it allows only path repair inside the user's home (`check-path`, `fix-ownership`, `fix-mode`, `mkdir`), never package installs or system services, and it removes itself at expiry or at the voyage's end. Without that guard, a root blocker is reported, never attempted. Fast follows yolo's gates and delegation but stops after two failed waves and puts the findings in front of the user; balanced adds readiness every time and the user's approval; careful keeps the separate critics, the clarity rewrite, and three rounds.
+Yolo is the pace for a voyage nobody will supervise: the charter approves once the pass closes, the pass runs Steps 5 and 6, Step 7 joins it for any design that may contain a committed course, and a critic `FAIL` revises and reruns with no round cap and no escalation, its rounds reported in the digest. Step 9 and the sea trials still gate the work, so yolo shortens the design loop, never the safety net. Readiness is a blast-radius gate: Status `risk: two-way` skips Step 7 at yolo and fast, because a pure design on a reversible course is cheap to undo; an absent line defaults to `risk: one-way` (committed course). Privileged blockers at yolo use a home-scoped guard the user arms once (in pimp, `pimp sudo arm --for 8h`): it allows only path repair inside the user's home (`check-path`, `fix-ownership`, `fix-mode`, `mkdir`), never package installs or system services, and it removes itself at expiry or at the voyage's end. Without that guard, a root blocker is reported, never attempted. Fast follows yolo's gates and delegation but stops after two failed waves and puts the findings in front of the user; balanced adds readiness every time and the user's approval; careful keeps the separate critics, the clarity rewrite, and three rounds.
 
 # Phase 1: Gill Surveys the Tank
 
@@ -186,9 +186,9 @@ For a greenfield project, record that no existing-system bootstrap is required a
 
 During discovery and design discussion:
 
-- Do not create or edit production code. A throwaway spike under Step 3b is not production code.
+- Do not create or edit production code. A throwaway sounding under Step 3b is not production code.
 - Do not generate implementation-ready functions, classes, patches, or commands that would bypass design.
-- Outside a Step 3b spike, allow only short pseudocode when prose cannot communicate the idea clearly.
+- Outside a Step 3b sounding, allow only short pseudocode when prose cannot communicate the idea clearly.
 - Ask clarifying questions in small, prioritized batches.
 - Challenge goals, scope, constraints, assumptions, success criteria, migration needs, failure modes, and operational impact.
 - Distinguish must-haves from preferences and future extensions.
@@ -212,12 +212,12 @@ If the conversation becomes agreeable without adding scrutiny, explicitly reset 
 
 ## Step 3b: Test the riskiest assumption first
 
-Before writing a long design, ask whether a cheap, real test could settle the assumption with the weakest evidence, such as whether a library supports a needed feature or a tool works on the target platform. If one could, have Bailey run it as a spike, as `reference/crew.md` describes:
+Before writing a long design, ask whether a cheap, real test could settle the assumption with the weakest evidence, such as whether a library supports a needed feature or a tool works on the target platform. If one could, have Bailey run it as a sounding, as `reference/crew.md` describes:
 
 - set a time limit before starting, and stop when it runs out;
-- keep the spike's code out of the production codebase, never merge it, and throw it away when done;
+- keep the sounding's code out of the production codebase, never merge it, and throw it away when done;
 - stay within the user's operating limits, and ask first if the test needs anything they have not allowed;
-- record the question, how it was tested, and the result in Bailey's card, with enough detail to judge the result without the spike code, list the card in Referenced files, and cite it in the design.
+- record the question, how it was tested, and the result in Bailey's card, with enough detail to judge the result without the sounding code, list the card in Referenced files, and cite it in the design.
 
 If no cheap test exists, keep the assumption as an open question or a risk and continue.
 
@@ -466,7 +466,7 @@ Hank is the coder: he starts from the design document and its referenced files, 
 1. Read the full design and all referenced files relevant to the next implementation unit.
 2. Follow the build order and keep every contract.
 3. Make the smallest coherent change that satisfies the design.
-4. Add or update tests alongside each change, and run Ray's acceptance tests without changing them.
+4. Add or update tests alongside each change, and run Ray's sea trials without changing them.
 5. Run relevant formatters, linters, type checks, unit tests, integration tests, and build checks available in the repository.
 6. Compare the implementation against every acceptance criterion. A waypoint is done when Ray's tests pass, its Step 9 review is clean, and a user-facing waypoint has its demo artifact; Marlin then sends it.
 7. Keep a concise Ship's Log outside the design document, mapping each change to the files it touched and the design section it serves.
@@ -475,7 +475,7 @@ Hank is the coder: he starts from the design document and its referenced files, 
    - If it breaks one, pause the work that depends on it and revise only that part of the design. Run Gill's checks on the revision and one critic round scoped to it, a scoped `dory-pass` at fast or yolo pace, and resume once a critic round on it has no blocking findings. Rerun Steps 5, 5b, and 7 only if the revision changes the Problem, the Goals, or the overall approach; at fast pace, those steps join the same pass. Approval carries over unless the revision leaves the charter. The charter may grant extra critic rounds for this step; otherwise the lifetime limit applies.
    - Ask the user only when the revision changes the scope, an approved contract, or the risk beyond what the charter delegates. Treat it as a reserved decision, and wait for the answer before building on it.
 
-## Step 9: Perform the mean code review
+## Step 9: Perform the hull inspection
 
 Bruce reviews the code severely but professionally, as `reference/crew.md` describes. Compare it against the approved design, or a one-off operation's checklist, and repository conventions. Find concrete defects rather than generating insults.
 
@@ -555,7 +555,7 @@ Specify exactly one next workflow action, then take it immediately in the same t
 - Carrying one Gill conversation through the whole review loop when the tooling can start a new one, or checking on a running reviewer again and again.
 - Giving each Dory phase its own worktree, or at careful pace running Step 5/5b and Step 6 one after the other, when the tooling allows a lighter or concurrent run.
 - Recommending another review round when nothing is blocking, using the design method for a one-off operation, or restating code in the design.
-- Designing a reversible course in full before building it, building a committed course before its design is approved, or letting Hank write or change Ray's acceptance tests.
+- Designing a reversible course in full before building it, building a committed course before its design is approved, or letting Hank write or change Ray's sea trials.
 - Calling a user-facing waypoint done without a playable artifact, or asking the boss to discover the product by asking to see it.
 - Letting a test pin an implementation detail that forbids an obvious user-facing improvement.
 - Skipping a seat in the demo council because its role is not normally user-facing.

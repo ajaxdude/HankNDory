@@ -164,7 +164,7 @@
 <!-- How each Verify ID will be exercised: unit, integration, manual, or
      evaluation-harness coverage, with Ray's named test for each Expect or a
      stated reason it can't be automated. State what proves the feature
-     works, not just that it runs. Cite Bailey's cards for spikes,
+     works, not just that it runs. Cite Bailey's cards for soundings (spikes),
      experiments, models, and datasets instead of restating them. -->
 
 ## Security, privacy, reliability, and operations
