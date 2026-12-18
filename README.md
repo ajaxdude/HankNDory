@@ -2,7 +2,7 @@
 
 **A structured design-validate-implement method for building software with AI coding agents, named for Pixar characters: Dory, Marlin, Crush, Bruce, Mr. Ray, Jacques, and Gill from *Finding Nemo*, and Hank and Bailey from its sequel, *Finding Dory*.**
 
-This is version 2.22. [CHANGELOG.md](./CHANGELOG.md) lists what changed in each version.
+This is version 2.23. [CHANGELOG.md](./CHANGELOG.md) lists what changed in each version.
 
 HankNDory is an **[Agent Skill](https://agentskills.io/specification)**: a `SKILL.md` file (plus supporting reference material) that an AI coding agent loads and follows as an explicit workflow, instead of designing and coding a feature in one continuous, memory-biased conversation. It exists to stop a common failure mode of AI-assisted development: an agent (and the human driving it) becoming anchored to unstated assumptions that only ever lived in one long chat, producing a design that looks solid in the room but falls apart the moment someone (or something) reads it cold.
 
@@ -19,9 +19,9 @@ HankNDory forces a hard separation between **designing with full context** and *
 Agile avoids big up-front design because requirements change once people see working software. With AI agents the costs flip. Code is cheap, but keeping a project coherent is expensive, because agents forget everything between conversations. The design document is their memory. So HankNDory is neither waterfall nor Agile. It runs spikes before designing, overlaps building with review at fast and yolo pace, writes designs after the code at fast pace, and has designs state promises instead of restating code. On top of that:
 
 - **Two-way doors are built first.** A change that reverting its commits fully undoes, such as user-interface work, internal code, or an experiment behind a switch, is built first and written up as built. A change that is hard to undo, such as a public API, a data migration, a deletion, sign-in, or money, is designed and approved first.
-- **The Map, then the legs.** Before building, the design is a Map: the problem, the goals, the promises that hold across the whole build, and the legs in order, each one line long, with only the first leg in full. Each later leg is detailed when it starts, using what the last leg taught. The Map is not the charter. The charter says how the voyage is run; the Map says what is being built.
+- **The Map, then the waypoints.** Before building, the design is a Map: the problem, the goals, the promises that hold across the whole build, and the waypoints in order, each one line long, with only the first waypoint in full. Each later waypoint is detailed when it starts, using what the last waypoint taught. The Map is not the charter. The charter says how the voyage is run; the Map says what is being built.
 - **Requirements are checkable prose.** Each requirement states one obligation in a fixed sentence shape, with the reason beside it; each verification clause names one observable outcome; Ray's tests, Bruce's review, and a linter read the same IDs. Every number in a design carries its evidence, or it does not go in.
-- **A demo at every milestone.** You see working software, not only documents: a URL, screenshot, or recording, what works now, how to try it, the checks that pass, the choices made, and what comes next. A demo without an artifact is not a demo. The next leg starts without waiting for you, unless the charter says that demo should wait for your reaction.
+- **A demo at every milestone.** You see working software, not only documents: a URL, screenshot, or recording, what works now, how to try it, the checks that pass, the choices made, and what comes next. A demo without an artifact is not a demo. The next waypoint starts without waiting for you, unless the charter says that demo should wait for your reaction.
 - **One character presents each demo.** The presenter is chosen by the product: Hank for code, Gill for architecture, Dory for design, Ray for tests, Bailey for measurement, Bruce for security, Crush for operations, Jacques for streams, Marlin for coordination. It speaks in half a page, in your chat pane, and explains the choices and tradeoffs.
 - **The product contract comes before the document.** For anything a person will see or use, you agree on the reference and the reject conditions first, then the crew builds a playable slice before detailing internals. When you are absent or the pace is yolo, every seat joins a demo council that chooses the next user-visible outcome.
 - **A retro when the voyage ends.** Three to six plain lines on what went well, what slowed it down, and what to change next time, including in the method itself.
@@ -49,7 +49,7 @@ Agile avoids big up-front design because requirements change once people see wor
 | Charter | Sprint goal and working agreement | Appetite and the bet | Project charter | It says which decisions agents make alone, so work never waits on a person for a call already handed over. |
 | Pace | None | None | Governance tier | Rigor matches the risk of each part, not the team's habit. |
 | The Map | Product vision and epics | Shaped pitch | Product requirements and high-level design | One document is both the requirements and the design, written down because agents forget. |
-| Legs | Sprint increment | Scopes | Detailed design per phase | Each stretch is detailed when it starts, using what the last one taught. |
+| Waypoints | Sprint increment | Scopes | Detailed design per phase | Each stretch is detailed when it starts, using what the last one taught. |
 | Two-way door | Working software over documentation | Building inside the shaped bounds | Change control on everything | Code is cheap, so build first what is easy to undo. |
 | One-way door | Architecture decision record | Shaping out the rabbit holes | Stage gate | Coherence is expensive, so design first only what is hard to undo. |
 | Spike and card (Bailey) | Spike | De-risking while shaping | Feasibility study | It often takes minutes, and leaves a card the design cites. |
@@ -61,7 +61,7 @@ Agile avoids big up-front design because requirements change once people see wor
 | LGTM, Blocked, Issues | Blockers raised at standup | Uphill or downhill | Green, red, amber | Blocked means only you can unblock it. |
 | Digest | Product owner decisions | Betting table | Steering committee | Questions come together, recommendation first, and never stop the work. |
 | Crush's report | Scrum of scrums | Hill charts across teams | Portfolio report | One table for every project and every shared machine. |
-| Demo | Sprint review | Demo at the end of the cycle | User acceptance | At every milestone, and the next leg doesn't wait for it by default. |
+| Demo | Sprint review | Demo at the end of the cycle | User acceptance | At every milestone, and the next waypoint doesn't wait for it by default. |
 | Retro | Retrospective | None (no set retro) | Lessons learned | It proposes changes to the method itself. |
 
 ## The main characters
@@ -95,13 +95,13 @@ There are three independent Dory checks, each a hard gate:
 
 At careful pace, comprehension and critic run at the same time, both reading the same commit of the document, because neither needs the other's result, and readiness runs last, once both have passed. At faster paces one reviewer runs them in one pass, as the pace table below shows. Before a batch reviews a new version, Gill runs his own checks on it once: a mechanical scan and, once there is an earlier reviewed commit to compare with, a diff check that asks whether the revision fixed what it was meant to fix, brought back an old defect, contradicted unchanged text, or quietly changed an obligation. He fixes what they find, then starts the batch, to keep mistakes a fix just added away from reviewers.
 
-A critic round with no blocking findings passes, and its important findings are fixed once, without another round. A design gets two or three critic rounds in its whole life, by pace, including any after building starts, plus one for each later leg that is hard to undo (two at careful pace), and more need the user's OK.
+A critic round with no blocking findings passes, and its important findings are fixed once, without another round. A design gets two or three critic rounds in its whole life, by pace, including any after building starts, plus one for each later waypoint that is hard to undo (two at careful pace), and more need the user's OK.
 
 If any Dory phase fails, work returns to Gill to fix the document, never to patch understanding verbally and move on. Building anything hard to undo begins only after the gates pass, and you approve, or the charter does at fast or yolo pace.
 
 ### Hank, the coding phase
 
-Hank is the septopus who does the work with his own hands. In the method, Hank is the coding phase: after approval he implements the design in the smallest coherent units, tests alongside every change, runs Ray's acceptance tests without changing them, and keeps an implementation log outside the design document. He works from the document alone, because he never saw the design conversation, and a discovery that breaks one of the design's promises goes back to Gill instead of being settled in the code. A leg is done when Ray's tests pass and Bruce's review is clean; Marlin then sends the demo.
+Hank is the septopus who does the work with his own hands. In the method, Hank is the coding phase: after approval he implements the design in the smallest coherent units, tests alongside every change, runs Ray's acceptance tests without changing them, and keeps an implementation log outside the design document. He works from the document alone, because he never saw the design conversation, and a discovery that breaks one of the design's promises goes back to Gill instead of being settled in the code. A waypoint is done when Ray's tests pass and Bruce's review is clean; Marlin then sends the demo.
 
 ### Marlin, the one who keeps swimming
 
@@ -126,8 +126,8 @@ The charter also sets the **pace**:
 
 | Pace | Dory review | Approval before building |
 |---|---|---|
-| **Yolo** | no human in the loop: a design whose legs are all two-way doors skips the pre-build pass and is reviewed as built; otherwise one fresh reviewer runs comprehension and critic, and readiness unless the design says `risk: two-way`; a critic failure revises and reruns with no cap; Step 9 and the acceptance tests still gate the work | the charter approves once the pass closes, or at submit for a two-way design |
-| **Fast** | a design whose legs are all two-way doors skips the pre-build pass and is reviewed as built; otherwise one fresh reviewer runs comprehension and critic, plus readiness unless the design says `risk: two-way`; two critic rounds in the design's life | the charter approves a `READY` design that stays inside it, or a two-way design at submit |
+| **Yolo** | no human in the loop: a design whose waypoints are all two-way doors skips the pre-build pass and is reviewed as built; otherwise one fresh reviewer runs comprehension and critic, and readiness unless the design says `risk: two-way`; a critic failure revises and reruns with no cap; Step 9 and the acceptance tests still gate the work | the charter approves once the pass closes, or at submit for a two-way design |
+| **Fast** | a design whose waypoints are all two-way doors skips the pre-build pass and is reviewed as built; otherwise one fresh reviewer runs comprehension and critic, plus readiness unless the design says `risk: two-way`; two critic rounds in the design's life | the charter approves a `READY` design that stays inside it, or a two-way design at submit |
 | **Balanced** | a two-way design skips the pre-build pass; otherwise one fresh reviewer runs comprehension and critic, then a separate readiness check; two critic rounds | you approve, possibly through the digest |
 | **Careful** | a two-way design skips the pre-build pass; otherwise separate reviewers for each gate, clarity included; three critic rounds | you approve |
 
@@ -157,20 +157,20 @@ flowchart TD
     R -->|NOT READY| A
     R -->|READY, no later revision| D[Approval<br/>by you, or by the charter at fast or yolo pace]
     D --> E[Phase 4: Implement with guardrails<br/>smallest coherent changes,<br/>tests alongside every change]
-    B -->|two-way-door leg: build first| E
+    B -->|two-way-door waypoint: build first| E
     E --> F[Ray's acceptance tests and<br/>Bruce's mean code review]
     E -->|discovery breaks a promise| P[Revise only that part<br/>Gill checks + one scoped critic round]
     P --> E
     F -->|defects found| E
-    F -->|clean| H[Demo to you<br/>the next leg starts at once]
-    H -->|more legs| E
-    H -->|last leg| G[Done, then a retro]
+    F -->|clean| H[Demo to you<br/>the next waypoint starts at once]
+    H -->|more waypoints| E
+    H -->|last waypoint| G[Done, then a retro]
 ```
 
 1. **Phase 1: Gill surveys the tank.** Load and verify real repository context, enforce a strict no-production-code rule during discovery, apply an explicit "sycophant challenge" (state the strongest counter-argument, find the weakest evidence), test the riskiest assumption with a short throwaway spike when a cheap test can settle it, then propose a first technical approach before asking the user for one.
 2. **Phase 2: Write the tank chart.** Turn the discussion into one markdown design document, built section by section from a fixed template (`reference/design-doc-template.md`) covering problem, goals, current system, a glossary, requirements written in a fixed, lint-checked format with stable IDs, architecture, alternatives considered, detailed implementation, risks, rollout, and a one-line-per-review `Dory validation record`. The design states the promises the code must keep, such as contracts, invariants, and the build order, not the code itself, and it has a length limit. Each rule is written once and referred to by name everywhere else, and the revision and review history lives in a separate history file, while decisions and rejected alternatives stay in the design. Before handing off to Dory, Gill runs a plain-speech pass over the prose sections against `reference/plain-speech-checklist.md`.
 3. **Phase 3: Ask Dory.** At careful pace, run the comprehension and critic checks at the same time, each in its own fresh conversation, both reading the same commit of the document, after one pass of Gill's own checks (`reference/gill-checks.md`), and run readiness once both pass. At balanced and fast pace, one fresh reviewer runs the gates in one pass, and fast pace skips Gill's diff check. Any failure sends the work back to Gill with a specific, actionable gap list, and Gill fixes everything from one batch in a single revision, written in a new conversation that picks up from a handoff entry in the history file, so Gill's conversation stays short through the review loop. A critic round with no blocking findings passes, and a design gets two or three critic rounds in its whole life, by pace. Every reviewer runs on a model at least as capable as Gill's. Any reviewer that runs the critic or readiness review runs at Gill's reasoning effort. A reviewer that runs only the comprehension test may run lower, but not below high or the tooling's nearest equivalent, or at Gill's effort if Gill runs below high. Gill's own checks run on the cheaper helper model.
-4. **Phase 4: Hank builds with guardrails.** Only after approval, at fast or yolo pace on parts no blocking finding touches, or at once for a two-way-door leg, Hank implements the smallest coherent units from the approved plan, with tests alongside every change. A discovery that keeps the design's promises is Hank's call, logged in one line. One that breaks a promise revises only that part of the design, which gets Gill's checks and one scoped critic round, or a scoped pass at fast pace, instead of restarting the whole review. Finish with a severe but constructive "mean" code review against the approved design. After the first round, re-reviews read the fix diff, unless a fix touched a shared contract.
+4. **Phase 4: Hank builds with guardrails.** Only after approval, at fast or yolo pace on parts no blocking finding touches, or at once for a two-way-door waypoint, Hank implements the smallest coherent units from the approved plan, with tests alongside every change. A discovery that keeps the design's promises is Hank's call, logged in one line. One that breaks a promise revises only that part of the design, which gets Gill's checks and one scoped critic round, or a scoped pass at fast pace, instead of restarting the whole review. Finish with a severe but constructive "mean" code review against the approved design. After the first round, re-reviews read the fix diff, unless a fix touched a shared contract.
 
 A **bootstrap-context** mode is also available for onboarding an existing, under-documented codebase: it recursively generates and rolls up `README.md` files from the leaves of the source tree upward, so a later Gill phase has real material to load instead of starting cold.
 
@@ -184,7 +184,7 @@ A **bootstrap-context** mode is also available for onboarding an existing, under
 | `dory-readiness` | Decide whether the document is sufficient for a correct first-pass implementation. |
 | `dory-pass` | At balanced, fast, or yolo pace, run the Dory gates the pace names in one fresh conversation. |
 | `implementation` | Implement strictly from an approved, validated design document. |
-| `acceptance-tests` | As Ray, write a leg's acceptance tests from the design alone. |
+| `acceptance-tests` | As Ray, write a waypoint's acceptance tests from the design alone. |
 | `mean-review` | As Bruce, perform a severe, actionable code review against the approved design. |
 | `bootstrap-context` | Build a hierarchy of repository README files via bottom-up summarization. |
 | `full-voyage` | Orchestrate every phase above, in order, end to end, with Marlin keeping it moving toward the final objective. |
@@ -249,7 +249,7 @@ HankNDory/
     │   ├── design-doc-template.md
     │   ├── gill-checks.md
     │   ├── gill-handoff.md
-    │   ├── map-and-legs.md
+    │   ├── map-and-waypoints.md
     │   ├── marlin.md
     │   ├── one-off-checklist.md
     │   └── plain-speech-checklist.md
@@ -267,7 +267,7 @@ HankNDory/
 - **`hankndory/reference/design-doc-template.md`**: the canonical starting template for every design document the Gill phase produces, with per-section guidance comments.
 - **`hankndory/reference/gill-checks.md`**: the mechanical scan and the diff check Gill runs once on each new version before Dory reviews it.
 - **`hankndory/reference/gill-handoff.md`**: how Gill hands the review loop to a new conversation after each batch, so its conversation stays short.
-- **`hankndory/reference/map-and-legs.md`**: two-way and one-way doors, the Map, and how each leg is designed, built, and reviewed.
+- **`hankndory/reference/map-and-waypoints.md`**: two-way and one-way doors, the Map, and how each waypoint is designed, built, and reviewed.
 - **`hankndory/reference/marlin.md`**: the charter, how Marlin sorts decisions, the digest that replaces one-at-a-time questions, the plain-words rule with good and bad examples, Dory's update, demos, the retro, and starting all allowed work at once, in parallel.
 - **`hankndory/reference/one-off-checklist.md`**: the one-page checklist used instead of the design method for a one-off operation, such as a download or a one-time cleanup.
 - **`hankndory/reference/ship-evidence.md`**: how a close-out is written: claims bound to files, commands and gate verdicts, the three verdicts, why a fake cannot prove the product, the frozen criteria that stop a narrowing ratchet, the attacker pass, and what must be written down before work runs.

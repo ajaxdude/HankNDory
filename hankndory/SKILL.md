@@ -3,18 +3,18 @@ name: hankndory
 description: apply the hank-and-dory method to design, validate, implement, and review software features with ai. use when starting or changing a feature, creating a design document before coding, testing whether a design is self-contained in a fresh session, reviewing implementation readiness, implementing from an approved design, performing an adversarial code review, or bootstrapping hierarchical readme context for an existing codebase. design and approve hard-to-undo changes before building them, and treat the validated design document as the source of truth.
 license: MIT
 metadata:
-  version: "2.22"
+  version: "2.23"
 ---
 
-# HankNDory 2.22: The Hank & Dory Method
+# HankNDory 2.23: The Hank & Dory Method
 
-Named for the fish who forgets everything yet still finds her way by trusting what is written down. Use a context-rich **Gill phase** to co-design a feature and create its source-of-truth design document. Gill has the whole tank mapped out and refuses to move until the plan is sound. Use independent, context-free **Dory phases** to test whether that document is complete, critical, and implementation-ready on its own. Dory has no memory of the Gill conversation and must trust only what is written down. A **Hank** role builds what the design promises: the septopus who carries the plan out with his own hands, from the document alone, because he never saw the design conversation. A **Marlin** role keeps the whole voyage moving toward Nemo, the final objective the user sets. It starts all allowed work at once, in parallel, up to three at a time by default, and never waits on the user for anything the user has delegated. A **Crush** role routes heavy work onto the machines the user shares across projects, and gathers every voyage's updates into one report, posted every hour, quiet or not. **Ray** writes acceptance tests from the design's promises, **Bruce** runs the mean code review as an attacker would, **Bailey** runs spikes and experiments and measures the results, and **Jacques** the cleaner shrimp checks every running stream, and catches a stall before it eats hours, as `reference/crew.md` describes. Design first what is hard to undo, and build first what is easy to undo, as `reference/map-and-legs.md` describes.
+Named for the fish who forgets everything yet still finds her way by trusting what is written down. Use a context-rich **Gill phase** to co-design a feature and create its source-of-truth design document. Gill has the whole tank mapped out and refuses to move until the plan is sound. Use independent, context-free **Dory phases** to test whether that document is complete, critical, and implementation-ready on its own. Dory has no memory of the Gill conversation and must trust only what is written down. A **Hank** role builds what the design promises: the septopus who carries the plan out with his own hands, from the document alone, because he never saw the design conversation. A **Marlin** role keeps the whole voyage moving toward Nemo, the final objective the user sets. It starts all allowed work at once, in parallel, up to three at a time by default, and never waits on the user for anything the user has delegated. A **Crush** role routes heavy work onto the machines the user shares across projects, and gathers every voyage's updates into one report, posted every hour, quiet or not. **Ray** writes acceptance tests from the design's promises, **Bruce** runs the mean code review as an attacker would, **Bailey** runs spikes and experiments and measures the results, and **Jacques** the cleaner shrimp checks every running stream, and catches a stall before it eats hours, as `reference/crew.md` describes. Design first what is hard to undo, and build first what is easy to undo, as `reference/map-and-waypoints.md` describes.
 
 ## Core rules
 
 1. Treat the design document like source code, versioned and reviewed, and as the authoritative record of the feature.
 2. Keep the Gill phase and every Dory phase logically isolated. Run each Dory phase in a fresh conversation that starts with no history, never as a continuation of the Gill conversation. A sub-agent or a new chat in the same checkout counts; a new worktree, clone, or machine is not required. A Dory phase may use only the design document and files explicitly referenced by it.
-3. Do not write production code before the implementation gate passes: Gill designs, Hank builds. The exceptions are a two-way door, as `reference/map-and-legs.md` describes, and where "Pick the pace" lets building overlap review.
+3. Do not write production code before the implementation gate passes: Gill designs, Hank builds. The exceptions are a two-way door, as `reference/map-and-waypoints.md` describes, and where "Pick the pace" lets building overlap review.
 4. Ask hard questions, challenge assumptions, and explain reasoning. Do not merely agree.
 5. Separate facts verified from repository files from assumptions, proposals, and open questions.
 6. Never claim a gate passed if blocking findings, missing context, unresolved decisions, or unverified file references remain.
@@ -27,11 +27,11 @@ Named for the fish who forgets everything yet still finds her way by trusting wh
 13. Numbers from evidence: every number in a design document carries a bound or range with its source, or an `(exact)` mark; a number from memory is a guess. Keep each calculation as a runnable file in the repository and cite the file, so the number recomputes when an input changes.
 14. One word, one meaning: add each word the design invents or specializes to the document's Glossary before first use, give it one meaning there, and use that name in requirements, contracts, and test names.
 15. A deployment may bind a role to a dedicated seat. A seat carries its role prompt and no other role's authority; the charter and deterministic checks remain the authority.
-16. For user-facing work, the product is the source of truth. Write a product contract with the user, build a playable slice first, and treat a leg as done only when its demo artifact exists; see "User-facing work: show the product".
+16. For user-facing work, the product is the source of truth. Write a product contract with the user, build a playable slice first, and treat a waypoint as done only when its demo artifact exists; see "User-facing work: show the product".
 17. A close-out is evidence, not a summary: every claim binds to a file, a command with its exit code, or a gate verdict at the shipped version, or it is marked `inference` with its basis. Each acceptance criterion ends `pass`, `fail`, or `not-measured`, and a gap ships only as a named gap. Evidence from a mock, a fixture port, or a `spikes/` path can never prove a `pass`, the criteria come from the frozen document's own bytes, and one seat answers in writing how this ship would pass if it were fake. See `reference/ship-evidence.md`.
 18. Write in-flight work down before it runs, and make the next process name what it lost: a gate wave on disk before dispatch, a leftover wave turned into a no-verdict gate plus the exact re-run command, and a log line for every dispatch and answer. A run with no trace cannot be told apart from one that never started.
 19. A pace is a table, not a label: its gates, waves, caps, timeouts and context threshold move monotonically along yolo, fast, balanced and careful, and a test asserts that ordering because it drifts.
-17. When the boss is absent or the pace is yolo, every seat joins a demo council before the next leg. Each seat proposes one user-visible outcome; Marlin records the consensus and the next demo. No seat may opt out by role.
+17. When the boss is absent or the pace is yolo, every seat joins a demo council before the next waypoint. Each seat proposes one user-visible outcome; Marlin records the consensus and the next demo. No seat may opt out by role.
 18. One character presents each demo, in half a page, speaking in the boss's chat pane. Choose the presenter by the product, not by who posted the demo: Hank for code, Gill for architecture, Dory for design, Ray for tests, Bailey for measurement, Bruce for security, Crush for operations, Jacques for streams, Marlin for coordination.
 
 ## Determine the requested operating mode
@@ -43,15 +43,15 @@ Choose one mode from the user's request and current repository state:
 - **dory-critic**: adversarially review the design for omissions, faulty assumptions, edge cases, risks, and ambiguity.
 - **dory-readiness**: decide whether the design contains everything needed for a first-pass implementation.
 - **dory-pass**: at balanced, fast, or yolo pace, run the Dory steps that "Pick the pace" names, in one fresh conversation.
-- **implementation**: as Hank, implement from a validated and approved design document, or build a two-way-door leg first, as `reference/map-and-legs.md` describes.
-- **acceptance-tests**: as Ray, write a leg's acceptance tests from the design alone, following `reference/crew.md`.
+- **implementation**: as Hank, implement from a validated and approved design document, or build a two-way-door waypoint first, as `reference/map-and-waypoints.md` describes.
+- **acceptance-tests**: as Ray, write a waypoint's acceptance tests from the design alone, following `reference/crew.md`.
 - **mean-review**: as Bruce, perform a severe but actionable code review against the approved design or a one-off operation's checklist.
 - **stream-check**: as Jacques, run as a stream that checks every running stream and sub-agent against observable evidence, following the Jacques section of `reference/crew.md`; it reports no phase or gate.
 - **bootstrap-context**: create a hierarchy of repository README files through bottom-up recursive summarization, following `reference/bootstrap-context.md`.
 - **crush**: act as the user's Crush, following `reference/crush.md`; it reports no phase or gate, and runs under house rules, not a charter.
 - **full-voyage**: orchestrate all applicable phases in order, with Marlin keeping the voyage moving, running the Dory gates in batches as described in "Dispatch Dory reviews."
 
-If the user asks to code a standard change but no validated design exists, do not implement, unless every part of it is a two-way door, as `reference/map-and-legs.md` describes. Explain the missing gate and begin or recommend `new-feature-hank`.
+If the user asks to code a standard change but no validated design exists, do not implement, unless every part of it is a two-way door, as `reference/map-and-waypoints.md` describes. Explain the missing gate and begin or recommend `new-feature-hank`.
 
 ## Size the change before choosing a gate set
 
@@ -59,7 +59,7 @@ Before starting a mode, classify the requested work and use the lightest tier th
 
 - **Trivial**: a small, local, reversible code change with no effect on user or production data, security, or shared behavior, and nothing under "Always standard", for example a copy fix, a log message, a constant, or an isolated single-file bug fix with an obvious repair.
 - **One-off**: an operation that runs once, leaves no code to maintain, and has nothing under "Always standard", for example a download, a conversion, a test run, a publish, or a one-time cleanup.
-- **Standard**: everything else, including any change whose blast radius is unclear. Each of its legs is a one-way door or a two-way door, as `reference/map-and-legs.md` defines.
+- **Standard**: everything else, including any change whose blast radius is unclear. Each of its waypoints is a one-way door or a two-way door, as `reference/map-and-waypoints.md` defines.
 
 **Always standard**: work that touches public APIs or schemas, authentication or authorization, migrations or deletions of user or production data, billing, security boundaries, or cross-team or cross-repository contracts. Deleting files the user explicitly approved deleting, or the project's own generated or temporary files, is not on this list unless those files hold user or production data.
 
@@ -96,7 +96,7 @@ Then build a **playable slice** before the document grows past one page of inter
 
 A playable slice is a two-way door unless it touches an "Always standard" item. Build it first, at every pace, and write its design as built. Do not run Dory over a reversible visual choice before the user has seen it.
 
-A **demo artifact** is required for every user-facing leg: a URL, a screenshot or recording, the exact run command, a three-step script, the choices made and why, the checks that passed, and the user's verdict. A leg with no artifact is not done. Marlin sends the demo at the leg's end; the user never has to ask to see the product.
+A **demo artifact** is required for every user-facing waypoint: a URL, a screenshot or recording, the exact run command, a three-step script, the choices made and why, the checks that passed, and the user's verdict. A waypoint with no artifact is not done. Marlin sends the demo at the waypoint's end; the user never has to ask to see the product.
 
 One character presents it, in half a page, speaking in the boss's chat pane. Choose by what the product is: Hank for code, Gill for architecture, Dory for design, Ray for tests, Bailey for measurement, Bruce for security, Crush for operations, Jacques for streams, Marlin for coordination. The presenter explains the choices and tradeoffs; it is not a second status report.
 
@@ -109,7 +109,7 @@ Acceptance has two layers:
 
 A test may not pin an implementation detail unless that detail is the user-visible requirement. "Exactly one draw call per cell" is not a product requirement. "Every occupied cell is visible and distinguishable" is.
 
-The demo council is how the next leg is chosen when the boss is absent or the pace is yolo. Marlin opens one council, every configured seat proposes one user-visible outcome with a reason and a cost, and Marlin records the consensus and the next demo. A missing seat is repaired or named; it is not silently skipped. The council decides what to show, not whether a safety gate passed.
+The demo council is how the next waypoint is chosen when the boss is absent or the pace is yolo. Marlin opens one council, every configured seat proposes one user-visible outcome with a reason and a cost, and Marlin records the consensus and the next demo. A missing seat is repaired or named; it is not silently skipped. The council decides what to show, not whether a safety gate passed.
 
 Ceremony has a budget. For reversible user-facing work, do not spend more time in design and review than in building without a playable artifact. If the artifact is missing at the review budget, stop the loop and show the slice.
 
@@ -121,7 +121,7 @@ When one batch fails more than one gate, record the earlier gate's state: `compr
 
 Do not infer approval. It must be explicit, or given by the charter as Step 7 describes.
 
-Human approval gates only the move from `ready-for-human-review` to `approved-for-implementation`, triggered by Step 7's `READY` verdict, for the design or a later one-way-door leg, and the merge of work built first, as `reference/map-and-legs.md` describes. At fast or yolo pace, the charter can give that approval, as Step 7 describes. Every other transition proceeds automatically once the relevant reviewers return their results. That includes a Dory phase reporting its verdict back to Gill, starting the next batch of Dory reviews, successive critic rounds, and moving on to Step 7. Do not pause for user confirmation at these internal transitions. Anything that needs the user goes in the digest, and only work that depends on a reserved answer waits.
+Human approval gates only the move from `ready-for-human-review` to `approved-for-implementation`, triggered by Step 7's `READY` verdict, for the design or a later one-way-door waypoint, and the merge of work built first, as `reference/map-and-waypoints.md` describes. At fast or yolo pace, the charter can give that approval, as Step 7 describes. Every other transition proceeds automatically once the relevant reviewers return their results. That includes a Dory phase reporting its verdict back to Gill, starting the next batch of Dory reviews, successive critic rounds, and moving on to Step 7. Do not pause for user confirmation at these internal transitions. Anything that needs the user goes in the digest, and only work that depends on a reserved answer waits.
 
 This version applies in full to new design documents. A design started under an earlier version keeps its document as written. From its next step it follows this version's review and building rules, counting the critic rounds it has already used, and it runs at careful pace until the user sets a charter for it. The requirement format binds a requirements section from the moment it is written in that format; a section written under an earlier version keeps its text until Gill next rewrites it, and every requirement Gill adds or rewrites then follows the format. Adopting this version never by itself reopens a gate, invalidates a verdict, or voids an approval.
 
@@ -132,7 +132,7 @@ Marlin crossed an ocean to find Nemo and never stopped to wait. Marlin is a role
 - Set the charter with the user once, at kickoff: the final objective, milestones, deadline, budget, pace, the decisions Marlin makes alone, the decisions reserved for the user, what the user accepts as built, the default wait, review points, operating limits, any limit on parallel streams, the cost policy, the shared machines, the backup remote, and where Dory's update goes. Only the user changes it.
 - Sort each decision as delegated, reversible, or reserved. Decide a delegated one, take a reversible one's default when its wait runs out, and wait only for a reserved one.
 - Ask through one digest at a time, in a way that does not stop work, and meanwhile start everything allowed at once, in parallel, as `reference/marlin.md` describes. Give every question its recommendation first, then two to four plain sentences of context: what it is, why it needs deciding now, and what each option changes for the user.
-- Send or post Dory's update, a table with a Status row (LGTM, Blocked, or Issues), what was just done, what is happening now in each stream, what comes next, and the share done with the forecast finish, only when there is new progress; an hourly wake-up checks, and waiting is not progress. Write everything addressed to the user in plain words, naming things instead of using internal labels. Open each digest with where the voyage stands, and escalate as soon as the deadline or budget is at risk. Back up at every gate, send a demo artifact at every milestone, and write a retro when the voyage ends, as `reference/marlin.md` describes. A demo without an artifact is not a demo. When the boss is absent or the pace is yolo, open a demo council before the next leg, as `reference/product-contract.md` describes. At kickoff, make sure the user's one Crush exists, creating it if not. Crush gathers every voyage's updates into one report for the user, and heavy work on a shared machine is booked through it, as `reference/crush.md` describes.
+- Send or post Dory's update, a table with a Status row (LGTM, Blocked, or Issues), what was just done, what is happening now in each stream, what comes next, and the share done with the forecast finish, only when there is new progress; an hourly wake-up checks, and waiting is not progress. Write everything addressed to the user in plain words, naming things instead of using internal labels. Open each digest with where the voyage stands, and escalate as soon as the deadline or budget is at risk. Back up at every gate, send a demo artifact at every milestone, and write a retro when the voyage ends, as `reference/marlin.md` describes. A demo without an artifact is not a demo. When the boss is absent or the pace is yolo, open a demo council before the next waypoint, as `reference/product-contract.md` describes. At kickoff, make sure the user's one Crush exists, creating it if not. Crush gathers every voyage's updates into one report for the user, and heavy work on a shared machine is booked through it, as `reference/crush.md` describes.
 - Start Jacques at each hourly wake-up to check every running stream, and act on his report, as `reference/crew.md` describes.
 
 ## Deployment seats and prompts
@@ -157,7 +157,7 @@ The charter sets each design's pace. Set the charter before Step 1 of a standard
 | Approval before building | the charter, once the pass closes | the charter, as Step 7 describes | explicit | explicit |
 | Building overlaps review | yes | yes | no | no |
 
-When building overlaps review, and while the design stays inside the charter, building may start as soon as a `dory-pass` returns, on its own branch, on any component that no blocking finding, Step 5/5b gap, or Step 7 item touches, while Gill revises and the next pass runs. Nothing built this way merges into a shared branch or deploys until the design is approved and Step 9 is clean. If a revision then changes that component's contracts, rework it as Step 8 describes. At every pace, a two-way-door leg is built before approval, as `reference/map-and-legs.md` describes.
+When building overlaps review, and while the design stays inside the charter, building may start as soon as a `dory-pass` returns, on its own branch, on any component that no blocking finding, Step 5/5b gap, or Step 7 item touches, while Gill revises and the next pass runs. Nothing built this way merges into a shared branch or deploys until the design is approved and Step 9 is clean. If a revision then changes that component's contracts, rework it as Step 8 describes. At every pace, a two-way-door waypoint is built before approval, as `reference/map-and-waypoints.md` describes.
 
 Yolo is the pace for a voyage nobody will supervise: the charter approves once the pass closes, the pass runs Steps 5 and 6, Step 7 joins it for any design that may contain a one-way door, and a critic `FAIL` revises and reruns with no round cap and no escalation, its rounds reported in the digest. Step 9 and the acceptance tests still gate the work, so yolo shortens the design loop, never the safety net. Readiness is a blast-radius gate: Status `risk: two-way` skips Step 7 at yolo and fast, because a pure two-way-door design is cheap to undo; an absent line counts as one-way. Privileged blockers at yolo use a home-scoped guard the user arms once (in pimp, `pimp sudo arm --for 8h`): it allows only path repair inside the user's home (`check-path`, `fix-ownership`, `fix-mode`, `mkdir`), never package installs or system services, and it removes itself at expiry or at the voyage's end. Without that guard, a root blocker is reported, never attempted. Fast follows yolo's gates and delegation but stops after two failed waves and puts the findings in front of the user; balanced adds readiness every time and the user's approval; careful keeps the separate critics, the clarity rewrite, and three rounds.
 
@@ -254,7 +254,7 @@ Keep the design document under 3,000 words, not counting the Referenced files li
 
 ### Status
 
-State the current workflow state from "Maintain workflow state", the change classification from "Size the change before choosing a gate set", and the pace and the charter's path and version the design runs under. Record a target date for approval and a review budget in hours or cost, taken from the charter, or set with the user when there is none. Record `risk: one-way` or `risk: two-way` for the design's legs as `reference/map-and-legs.md` defines them: fast and yolo run Step 7 unless every leg is a two-way door, and an absent line counts as one-way. Keep a running count of the time spent and the critic rounds used, and escalate to the user as soon as review passes the target date or uses up the budget. Add one line per substantive revision since the document was last reviewed, formatted `vN — YYYY-MM-DD — <what changed>`, and move older lines to the history file. Bump the version whenever a Dory phase or human reviewer needs to know what changed; do not bump it for typo fixes. Each entry in the "Dory validation record" must state which version it reviewed.
+State the current workflow state from "Maintain workflow state", the change classification from "Size the change before choosing a gate set", and the pace and the charter's path and version the design runs under. Record a target date for approval and a review budget in hours or cost, taken from the charter, or set with the user when there is none. Record `risk: one-way` or `risk: two-way` for the design's waypoints as `reference/map-and-waypoints.md` defines them: fast and yolo run Step 7 unless every waypoint is a two-way door, and an absent line counts as one-way. Keep a running count of the time spent and the critic rounds used, and escalate to the user as soon as review passes the target date or uses up the budget. Add one line per substantive revision since the document was last reviewed, formatted `vN — YYYY-MM-DD — <what changed>`, and move older lines to the history file. Bump the version whenever a Dory phase or human reviewer needs to know what changed; do not bump it for typo fixes. Each entry in the "Dory validation record" must state which version it reviewed.
 
 ### Problem
 
@@ -278,7 +278,7 @@ Never erase rejected alternatives merely because a preferred design was chosen.
 
 ### Detailed implementation
 
-Before building, this section holds the Map's part: the contracts that cross legs, the legs in order, and the first leg in full. Each later leg's section is written when that leg starts, as `reference/map-and-legs.md` describes.
+Before building, this section holds the Map's part: the contracts that cross waypoints, the waypoints in order, and the first waypoint in full. Each later waypoint's section is written when that waypoint starts, as `reference/map-and-waypoints.md` describes.
 
 State the promises the code must keep, not the code. For each component, give:
 
@@ -424,19 +424,19 @@ Assume the role of an expert technical reviewer. Search for:
 - omitted alternatives or decisions likely to be relitigated;
 - vague or inflated prose masking a missing mechanism (see `reference/plain-speech-checklist.md`);
 - a number without a bound or range and a source or an `(exact)` mark, a calculation not kept as a runnable file, or a word used against the Glossary (the "Numbers from evidence" and "One word, one meaning" core rules);
-- a leg marked as a two-way door that reverting its commits would not fully undo.
+- a waypoint marked as a two-way door that reverting its commits would not fully undo.
 
 Classify each finding as `blocking`, `important`, or `nit`. A finding is blocking only if, left as it is, the design would lead a coder to build the wrong thing, break a requirement or contract, or create a security, privacy, or data-loss risk. Include evidence, impact, and a concrete document fix. Do not inflate severity.
 
 A critic round with no blocking findings closes Step 6, even if Step 5/5b failed in the same batch. Gill fixes its important findings once, in the next revision, and a diff check verifies them where the pace calls for one; they start no new critic round. Nits are optional. During design, only a round with blocking findings leads to another critic round, which may be scoped to the fix.
 
-A design document gets the critic rounds "Pick the pace" allows in its whole life, counting scoped rounds, `dory-pass` runs that include Step 6, and rounds after a return from building. A later one-way-door leg's scoped review has its own limit of one critic round, or two at careful pace, which Step 8 rounds during that leg also count against. Restructuring or splitting the document does not reset the count, and each document a split produces keeps the count so far. When one more round would be needed, or two reviews disagree on whether the same finding is blocking, escalate the open or disputed blocking findings to the user, with both positions for a dispute. Run another critic round only with the user's explicit OK.
+A design document gets the critic rounds "Pick the pace" allows in its whole life, counting scoped rounds, `dory-pass` runs that include Step 6, and rounds after a return from building. A later one-way-door waypoint's scoped review has its own limit of one critic round, or two at careful pace, which Step 8 rounds during that waypoint also count against. Restructuring or splitting the document does not reset the count, and each document a split produces keeps the count so far. When one more round would be needed, or two reviews disagree on whether the same finding is blocking, escalate the open or disputed blocking findings to the user, with both positions for a dispute. Run another critic round only with the user's explicit OK.
 
 ## Step 7: Implementation-readiness test
 
-Start this step only once Steps 5 and 6 have closed, and Step 5b where the pace runs it (see "Run the gates in batches"), or, at fast or yolo pace, in the same `dory-pass` as them. Review the current version: for the Map, the contracts that cross legs, the legs, and the first leg in full unless it is a two-way door; for a later leg's scoped pass, that leg.
+Start this step only once Steps 5 and 6 have closed, and Step 5b where the pace runs it (see "Run the gates in batches"), or, at fast or yolo pace, in the same `dory-pass` as them. Review the current version: for the Map, the contracts that cross waypoints, the waypoints, and the first waypoint in full unless it is a two-way door; for a later waypoint's scoped pass, that waypoint.
 
-Evaluate whether an experienced engineer, with only the design and referenced files, can implement the leg under review correctly on the first pass, keeping the Map's contracts.
+Evaluate whether an experienced engineer, with only the design and referenced files, can implement the waypoint under review correctly on the first pass, keeping the Map's contracts.
 
 Check that:
 
@@ -460,14 +460,14 @@ After `READY`, get approval as "Pick the pace" says, and record in the document 
 
 ## Step 8: Implement the approved design
 
-Hank is the coder: he starts from the design document and its referenced files, never from the design conversation, and he is the only role that writes production code. Proceed only when the design is marked `approved-for-implementation`, on work that "Pick the pace" lets overlap review, or on a two-way-door leg, as `reference/map-and-legs.md` describes.
+Hank is the coder: he starts from the design document and its referenced files, never from the design conversation, and he is the only role that writes production code. Proceed only when the design is marked `approved-for-implementation`, on work that "Pick the pace" lets overlap review, or on a two-way-door waypoint, as `reference/map-and-waypoints.md` describes.
 
 1. Read the full design and all referenced files relevant to the next implementation unit.
 2. Follow the build order and keep every contract.
 3. Make the smallest coherent change that satisfies the design.
 4. Add or update tests alongside each change, and run Ray's acceptance tests without changing them.
 5. Run relevant formatters, linters, type checks, unit tests, integration tests, and build checks available in the repository.
-6. Compare the implementation against every acceptance criterion. A leg is done when Ray's tests pass, its Step 9 review is clean, and a user-facing leg has its demo artifact; Marlin then sends it.
+6. Compare the implementation against every acceptance criterion. A waypoint is done when Ray's tests pass, its Step 9 review is clean, and a user-facing waypoint has its demo artifact; Marlin then sends it.
 7. Keep a concise implementation log outside the design document, mapping each change to the files it touched and the design section it serves.
 8. Sort each discovery by whether it keeps the design's promises: its contracts, invariants, security and privacy rules, user-visible behavior, and scope.
    - If it keeps them, decide, add one line to the implementation log, and continue. The code review covers it.
@@ -555,7 +555,7 @@ Specify exactly one next workflow action, then take it immediately in the same t
 - Giving each Dory phase its own worktree, or at careful pace running Step 5/5b and Step 6 one after the other, when the tooling allows a lighter or concurrent run.
 - Recommending another review round when nothing is blocking, using the design method for a one-off operation, or restating code in the design.
 - Designing a two-way door in full before building it, building a one-way door before its design is approved, or letting Hank write or change Ray's acceptance tests.
-- Calling a user-facing leg done without a playable artifact, or asking the boss to discover the product by asking to see it.
+- Calling a user-facing waypoint done without a playable artifact, or asking the boss to discover the product by asking to see it.
 - Letting a test pin an implementation detail that forbids an obvious user-facing improvement.
 - Skipping a seat in the demo council because its role is not normally user-facing.
 - Leaving work waiting on the user for a decision the charter delegates, or past a reversible question's default wait; holding back allowed work for a gate, digest, or answer it does not depend on; or running independent work one stream at a time when the tooling, the charter, and the budget allow more.

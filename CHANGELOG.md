@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.23 (2026-12-17)
+
+- **Use waypoints, formerly called legs.** Waypoint 0 is the playable slice shown in Demo 0; Waypoint 1 and later each end in their own demo. The work before each is the run to that waypoint. Old links and `Leg <name>:` status lines still work.
+
 ## 2.22 (2026-12-17)
 
 - **Keep a demo ladder.** Start with the smallest real path. Each next demo adds something the user can see and keeps the checks from earlier demos passing. A research result can guide the next leg but cannot stand in for one.

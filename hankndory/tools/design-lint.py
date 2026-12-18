@@ -495,6 +495,9 @@ SELF_TEST_DOCS = {
         "## Glossary\n## Design\n" + "word " * 3200
     ),
     "clean": """# Doc
+## Status
+Leg first release: done
+Waypoint 1: drafting
 ## Glossary
 - gateway, session.
 ## Requirements and acceptance criteria

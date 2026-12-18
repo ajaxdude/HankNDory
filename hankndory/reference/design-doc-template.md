@@ -14,8 +14,8 @@
      change classification from "Size the change before choosing a gate set,"
      with the reason for it, and the pace and the charter's path and version
      from "Pick the pace" and "Marlin keeps the voyage moving" in SKILL.md.
-     Add `risk: one-way` or `risk: two-way` for the legs; fast and yolo run
-     Step 7 unless every leg is a two-way door, and an absent line counts as
+     Add `risk: one-way` or `risk: two-way` for the waypoints; fast and yolo run
+     Step 7 unless every waypoint is a two-way door, and an absent line counts as
      one-way.
      Target date for approval, review budget, time spent so far, and
      critic rounds used, as "Status" in SKILL.md describes.
@@ -135,13 +135,13 @@
 
 ## Detailed implementation
 
-<!-- Before building, the Map's part: the contracts that cross legs or that
-     other systems rely on; the legs in order, one line each, giving what it
+<!-- Before building, the Map's part: the contracts that cross waypoints or that
+     other systems rely on; the waypoints in order, one line each, giving what it
      delivers, what its demo will show, whether it is a one-way or a two-way
-     door, and what it depends on; and the first leg in full unless it is a
-     two-way door. Add a "Leg: <name>" subsection for each later leg when it
-     starts, as reference/map-and-legs.md describes.
-     Each leg states the promises the code must keep, not the code. For each component: its
+     door, and what it depends on; and the first waypoint in full unless it is a
+     two-way door. Add a "Waypoint: <name>" subsection for each later waypoint when it
+     starts, as reference/map-and-waypoints.md describes.
+     Each waypoint states the promises the code must keep, not the code. For each component: its
      responsibility; the contracts it must keep (interfaces, schemas,
      invariants, error behavior); the areas expected to change, naming a file
      only where a contract lives in it. Then the build order, with
@@ -151,8 +151,8 @@
 
 ## Demo plan
 
-<!-- For user-facing work, the first leg is a playable slice, and every
-     user-facing leg ends with a demo artifact: URL, screenshot or recording,
+<!-- For user-facing work, the first waypoint is a playable slice, and every
+     user-facing waypoint ends with a demo artifact: URL, screenshot or recording,
      run command, three-step script, checks, and the user's verdict. Name the
      first slice, who presents it, and the demo artifact it will produce.
      When the boss is absent or the pace is yolo, name how the demo council

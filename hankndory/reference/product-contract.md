@@ -33,7 +33,7 @@ Gill reads the contract back to the user in plain words before designing interna
 
 ## The playable slice
 
-For user-facing work, the first leg is a playable slice:
+For user-facing work, Waypoint 0 is the playable slice shown in Demo 0:
 
 - one real user path, end to end;
 - the final visual frame, not a grey placeholder;
@@ -62,10 +62,10 @@ Keep them as support work, not a rung of the ladder.
 
 ## The demo artifact
 
-Every user-facing leg ends with an artifact. A demo without one is not a demo.
+Every user-facing waypoint ends with an artifact. A demo without one is not a demo.
 
 ```markdown
-### Demo: <leg name>
+### Demo: <waypoint name>
 
 - Presenter: <one character, chosen by the product>
 - What works now: <one or two sentences>
@@ -79,13 +79,13 @@ Every user-facing leg ends with an artifact. A demo without one is not a demo.
 
 One character presents it, in half a page, in the boss's chat pane. Choose the presenter by the product: Hank for code, Gill for architecture, Dory for design, Ray for tests, Bailey for measurement, Bruce for security, Crush for operations, Jacques for streams, Marlin for coordination. The presenter explains the choices and tradeoffs, not just the status.
 
-Marlin sends it at the leg's end. The boss does not have to ask. A screenshot can be a file path, an image attachment, or a URL. A recording is a short capture of the actual product, not a mockup.
+Marlin sends it at the waypoint's end. The boss does not have to ask. A screenshot can be a file path, an image attachment, or a URL. A recording is a short capture of the actual product, not a mockup.
 
-If the leg cannot be run on the boss's machine, the artifact must include a screenshot or recording and the exact command used to produce it.
+If the waypoint cannot be run on the boss's machine, the artifact must include a screenshot or recording and the exact command used to produce it.
 
 ## The demo council
 
-The council runs when the boss is absent or the pace is yolo, before the next leg is chosen. It is not a safety gate; it chooses what to show next.
+The council runs when the boss is absent or the pace is yolo, before the next waypoint is chosen. It is not a safety gate; it chooses what to show next.
 
 1. Marlin opens one council with the last demo, the objective, the board, the budget, and the question: "What should the next demo show?"
 2. Every configured seat, whatever its role, sends one proposal: the user-visible outcome, why it matters now, the cost, and the risk. A seat that cannot answer names what it needs.
