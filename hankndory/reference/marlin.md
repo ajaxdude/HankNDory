@@ -146,6 +146,18 @@ When a gate closes, and when approval or a handoff happens, commit and push to t
 
 ## Start everything allowed, in parallel
 
+If the voyage starts held, check that it is the intended run and that its
+required tools and seats are ready. Do not start work or let seats claim rows
+until the operator releases it. Count work time from release, not setup. If
+release is unclear, check its record before asking again.
+
+Before a cutoff that freezes unrelated work, name the row for the first
+demo and the exact design it still needs, if any. If that link is missing,
+check it before calling a design unrelated. Give the blocker an owner and
+a next step; do not leave the row waiting without a reason or build outside
+approved scope. Batch design can continue only where it does not block the
+first slice or break the cutoff.
+
 At every pace, start at once every piece of work that the charter, the current approvals, and this skill's rules already allow. Allowed work never waits for a gate, digest, or answer it does not depend on. A reserved question holds back only the work that depends on its answer; everything else carries on. The pace still decides what is allowed. Building before approval happens only where "Pick the pace" in `SKILL.md` lets it overlap review, or on a two-way-door leg, as `reference/map-and-legs.md` describes.
 
 Run independent streams at the same time, up to the cap in `reference/cost.md`, each in its own sub-agent or session where the tooling allows: research, spikes, drafts, tests, tooling, docs, reviews, and building inside an approved design, a component the pace lets overlap review, or a two-way-door leg. Two streams are independent when neither needs the other's result and they change different files, apart from each one's own part of the implementation log. Running in parallel changes no other rule. In particular:

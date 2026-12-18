@@ -46,6 +46,20 @@ A slice is a two-way door unless it touches an "Always standard" item. Build it 
 
 The slice is allowed to use mock data. It is not allowed to look like an unfinished internal tool when the product is user-facing.
 
+## The demo ladder
+
+Demo 0 is the smallest real path from a user action to a useful result. Keep
+its acceptance checks and design notes to that path; do not make it wait for a
+batch design it does not depend on. Follow the Map's rules for a one-way door.
+
+At each later demo, show one new thing the user can do and run the checks
+that proved the earlier demos against the new version. If an earlier check
+breaks, repair it before calling the new step done. Write more design only
+when the next step is larger or harder to undo.
+
+Research, mockups and status are useful, but they are not runnable product.
+Keep them as support work, not a rung of the ladder.
+
 ## The demo artifact
 
 Every user-facing leg ends with an artifact. A demo without one is not a demo.

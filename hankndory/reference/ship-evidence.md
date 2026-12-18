@@ -46,6 +46,20 @@ If the board tracks blocking and important findings but the artifact also holds 
 4. The risks being accepted, in the words of whoever accepts them.
 5. The demo artifact, which is the product's own proof.
 
+## Proof of a landed demo
+
+For a demo used as shipping evidence, the reviewer names the product action
+the committed check proves and records the full commit ID. Once that reviewed
+commit lands, rerun the real product check at the same commit and keep the result
+with its check, exit code and commit ID. If the branch changes, do not reuse
+the old review or check as proof of the new version.
+
+If the harness can sign the receipt, keep the signed record unchanged and
+verify its signature and commit before counting it. Without a signer, call it
+unsigned; do not substitute a screenshot, research note or a check on an
+unlanded branch for signed landed proof. A useful preview can still be shown
+before landing, but it does not prove shipment.
+
 ## Evidence ages
 
 An artifact older than the work it claims to prove is a warning: re-run it against the tree you are shipping. A suite that passed six hours and forty commits ago is a true statement about a different tree.

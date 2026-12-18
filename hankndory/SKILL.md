@@ -3,10 +3,10 @@ name: hankndory
 description: apply the hank-and-dory method to design, validate, implement, and review software features with ai. use when starting or changing a feature, creating a design document before coding, testing whether a design is self-contained in a fresh session, reviewing implementation readiness, implementing from an approved design, performing an adversarial code review, or bootstrapping hierarchical readme context for an existing codebase. design and approve hard-to-undo changes before building them, and treat the validated design document as the source of truth.
 license: MIT
 metadata:
-  version: "2.21"
+  version: "2.22"
 ---
 
-# HankNDory 2.21: The Hank & Dory Method
+# HankNDory 2.22: The Hank & Dory Method
 
 Named for the fish who forgets everything yet still finds her way by trusting what is written down. Use a context-rich **Gill phase** to co-design a feature and create its source-of-truth design document. Gill has the whole tank mapped out and refuses to move until the plan is sound. Use independent, context-free **Dory phases** to test whether that document is complete, critical, and implementation-ready on its own. Dory has no memory of the Gill conversation and must trust only what is written down. A **Hank** role builds what the design promises: the septopus who carries the plan out with his own hands, from the document alone, because he never saw the design conversation. A **Marlin** role keeps the whole voyage moving toward Nemo, the final objective the user sets. It starts all allowed work at once, in parallel, up to three at a time by default, and never waits on the user for anything the user has delegated. A **Crush** role routes heavy work onto the machines the user shares across projects, and gathers every voyage's updates into one report, posted every hour, quiet or not. **Ray** writes acceptance tests from the design's promises, **Bruce** runs the mean code review as an attacker would, **Bailey** runs spikes and experiments and measures the results, and **Jacques** the cleaner shrimp checks every running stream, and catches a stall before it eats hours, as `reference/crew.md` describes. Design first what is hard to undo, and build first what is easy to undo, as `reference/map-and-legs.md` describes.
 
@@ -99,6 +99,8 @@ A playable slice is a two-way door unless it touches an "Always standard" item. 
 A **demo artifact** is required for every user-facing leg: a URL, a screenshot or recording, the exact run command, a three-step script, the choices made and why, the checks that passed, and the user's verdict. A leg with no artifact is not done. Marlin sends the demo at the leg's end; the user never has to ask to see the product.
 
 One character presents it, in half a page, speaking in the boss's chat pane. Choose by what the product is: Hank for code, Gill for architecture, Dory for design, Ray for tests, Bailey for measurement, Bruce for security, Crush for operations, Jacques for streams, Marlin for coordination. The presenter explains the choices and tradeoffs; it is not a second status report.
+
+Use the demo ladder in `reference/product-contract.md`. When the demo is part of a shipping decision, use the exact-commit proof in `reference/ship-evidence.md` as well as the artifact the user sees.
 
 Acceptance has two layers:
 
@@ -371,6 +373,8 @@ Before a batch reviews a version that no earlier batch has reviewed, Step 7's ba
 4. Once both gates have closed, start Step 7 on the current version. Only a `READY` version that no revision followed goes to approval. After a `READY`, revise only for blocking findings, as Step 6 defines them, from a whole-document check in its batch, and leave the rest as non-blocking notes in the history file. If you revised, run Step 7 again on the new version. If Step 7 would need to review a fourth version before approval, escalate its open findings to the user instead.
 
 If more than one reviewer runs the same gate as a cross-check, start them together on the same commit. If the cap in `reference/cost.md` or the tooling can't run them all at once, run them in groups on the same commit, and still revise once per batch. The gate passes only if all of them pass it. Before starting a replacement reviewer, confirm the first one failed or stalled; otherwise wait for it. A reviewer that returns no verdict is not a verdict: the gate did not fail, so do not revise the document on it, and do not answer a stall by giving the same run a longer clock. A stall says the instrument or the payload is wrong, so change one of them: cut the payload (the Length limit is the first lever, and files named only as context are candidates to drop from Referenced files), or move the gate to a different model, as the charter allows. Re-running an unchanged review expects a different outcome from the same input. When a gate has returned no verdict twice at the same version, escalate to the user with both levers named rather than running it a third time. If the tooling can run only one reviewer at a time, run the batch's reviews and then any whole-document check back to back, and still revise once per batch.
+
+If a reviewer reply is cut off, record `not-measured`, not PASS or FAIL. Name what was cut. Shorten or split the submission or review payload without dropping required evidence, then review the resulting version. The document may already be under its word limit; that does not make the review fit.
 
 ### Keep Gill's conversation short
 

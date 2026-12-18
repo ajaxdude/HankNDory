@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.22 (2026-12-17)
+
+- **Keep a demo ladder.** Start with the smallest real path. Each next demo adds something the user can see and keeps the checks from earlier demos passing. A research result can guide the next leg but cannot stand in for one.
+- **Bind the proof to the landed version.** Record the exact reviewed and landed commit and the real product check. Keep an immutable receipt signed by the harness when it can sign one; an unsigned report is not signed proof.
+- **Keep the first demo moving.** Name its design dependency before a scope freeze, keep a cut reviewer reply as `not-measured`, and tell a busy reviewer to finish their turn so the queued review can open.
+- **Keep ownership and release explicit.** One writer owns a design; route new design work to a free writer on its own row. Product and support claims record a branch and base commit; support has its own review path. A held voyage cannot claim work before release.
+
 ## 2.21 (2026-12-06)
 
 A ship is evidence, and a pace is a table.

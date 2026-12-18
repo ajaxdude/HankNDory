@@ -6,6 +6,18 @@
 
 Dory is the design reviewer: the fresh-eyes reader and architecture review board. A deployment may give Dory a permanent design-review seat. The Dory phases still start with no history, so the seat is a place to address the role, never a conversation reused between gates. A deployment that requires a Dory seat restarts that seat when it drops; at yolo pace the charter approves the repair. If the restart fails, the gate pauses as a failure, not as an approval question, and the gate never runs as the designer. A deployment that binds a role to a seat supplies that seat's role prompt; a missing prompt is a deployment error. Bruce remains the code reviewer and never substitutes for Dory's design review.
 
+## Who owns the work
+
+One designer owns each open design and writes it. Send a new design to a free
+designer; if ownership changes, hand over the draft and its open decisions.
+Give design work its own row. Gill does not claim the product row just to
+write its design.
+
+Each claim records its branch and the full base commit it starts from. Keep
+support rows such as research, docs and tooling separate from product rows.
+Support work has its own check, review and landing path; it does not wait
+for a product demo or count as one.
+
 ## Hank codes
 
 Hank is the septopus who does the work with his own hands, one arm at a time. In HankNDory, Hank codes Step 8 from the approved design: the build order, the contracts, the smallest coherent change, and tests alongside each change. He works from the design document and its referenced files, never from the design conversation. A discovery that keeps the design's promises is his call, logged in one line in the implementation log; one that breaks a promise pauses the work that depends on it and goes back to Gill, who revises only that part of the design.
@@ -51,6 +63,10 @@ When the boss is absent or the pace is yolo, Marlin opens a demo council before 
 ## Bruce tries to break it
 
 Bruce is the shark who promises to be nice. In HankNDory, Bruce runs Step 9, the mean code review, in a fresh conversation or a sub-agent that gets the design document and its referenced files, the diff, the implementation log, Ray's tests, and read access to the repository at the reviewed commit, but never Hank's conversation. Bruce reviews as an attacker would: abuse, broken trust boundaries, leaked data, and inputs nobody planned for, as well as everything else Step 9 lists. Bruce also checks that no acceptance test was weakened or skipped, and that every Verify ID has a test. Findings go to Gill, and Step 9's rules on re-review apply.
+
+If an exact-commit review is queued behind a reviewer's current turn, tell
+the reviewer to finish that turn and end it so the review can open. Do not
+count the queue notice as a verdict or silently skip independent review.
 
 ## Bailey measures
 
