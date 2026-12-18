@@ -15,7 +15,7 @@ The Gill conversation that started the batch waits for it, then:
    - the commit the next diff check starts from, where the pace calls for one, the defect classes earlier reviews found, and whether the next revision must restructure the document, as step 2 of "Run the gates in batches" in `SKILL.md` requires;
    - any reviewer or check still running, and where its result will arrive;
    - the charter's path and version, and the pace;
-   - every other work stream still running, such as building, research, tests, or drafts: what it is doing, its branch or output, any implementation log, and where its result will arrive;
+   - every other work stream still running, such as building, research, tests, or drafts: what it is doing, its branch or output, any Ship's Log, and where its result will arrive;
    - the critic rounds used, the time spent, the target date, and the review budget;
    - every user decision, preference, and rejected option since the last handoff, or since Phase 1 for the first handoff, that the design document does not hold yet;
    - each request and grant with a Crush, by ID, and its stream;
@@ -35,7 +35,7 @@ Start it as a new top-level conversation that the user can see and answer in, no
 - the model and reasoning effort it runs on, which every later handoff keeps;
 - the design document's path, the charter's path, and the commit holding the handoff entry;
 - the user's operating limits and standing instructions, quoted as the user gave them, as a Dory kickoff prompt carries them;
-- the instruction to read `SKILL.md`, `reference/marlin.md`, the charter and its history file, `reference/crush.md` when updates go to Crush or the charter names a shared machine, `reference/map-and-waypoints.md` and `reference/crew.md` when the design has waypoints, the design document, the handoff entry and the batch's entries in the history file, and any implementation log the entry names, each once and in one piece, and only the referenced files the fixes need.
+- the instruction to read `SKILL.md`, `reference/marlin.md`, the charter and its history file, `reference/crush.md` when updates go to Crush or the charter names a shared machine, `reference/map-and-waypoints.md` and `reference/crew.md` when the design has waypoints, the design document, the handoff entry and the batch's entries in the history file, and any Ship's Log the entry names, each once and in one piece, and only the referenced files the fixes need.
 
 If the tooling cannot start such a conversation without the user, shrink the current conversation down to the handoff entry instead, if the tooling can, keeping its hourly wake-up, and record that in the history file. If it cannot do either, carry on in the current conversation, keeping its wake-up, and record that the handoff was skipped.
 

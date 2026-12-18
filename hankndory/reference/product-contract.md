@@ -42,7 +42,7 @@ For user-facing work, Waypoint 0 is the playable slice shown in Demo 0:
 - a screenshot or short recording;
 - the user's verdict: accept, revise, or reject.
 
-A slice is a two-way door unless it touches an "Always standard" item. Build it first at every pace, on a branch that is not shared or default, from the product contract. Write its design as built once it exists. Do not run Dory over reversible visual choices before the user has seen the slice.
+A slice is a reversible course unless it touches an "Always standard" item. Build it first at every pace, on a branch that is not shared or default, from the product contract. Write its design as built once it exists. Do not run Dory over reversible visual choices before the user has seen the slice.
 
 The slice is allowed to use mock data. It is not allowed to look like an unfinished internal tool when the product is user-facing.
 
@@ -50,7 +50,7 @@ The slice is allowed to use mock data. It is not allowed to look like an unfinis
 
 Demo 0 is the smallest real path from a user action to a useful result. Keep
 its acceptance checks and design notes to that path; do not make it wait for a
-batch design it does not depend on. Follow the Map's rules for a one-way door.
+batch design it does not depend on. Follow the Map's rules for a committed course.
 
 At each later demo, show one new thing the user can do and run the checks
 that proved the earlier demos against the new version. If an earlier check

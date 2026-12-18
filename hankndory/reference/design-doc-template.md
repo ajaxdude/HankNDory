@@ -15,8 +15,8 @@
      with the reason for it, and the pace and the charter's path and version
      from "Pick the pace" and "Marlin keeps the voyage moving" in SKILL.md.
      Add `risk: one-way` or `risk: two-way` for the waypoints; fast and yolo run
-     Step 7 unless every waypoint is a two-way door, and an absent line counts as
-     one-way.
+     Step 7 unless every waypoint is on a reversible course; an absent line
+     defaults to `risk: one-way` (committed course).
      Target date for approval, review budget, time spent so far, and
      critic rounds used, as "Status" in SKILL.md describes.
      Add one line per substantive revision since the document was last
@@ -137,16 +137,16 @@
 
 <!-- Before building, the Map's part: the contracts that cross waypoints or that
      other systems rely on; the waypoints in order, one line each, giving what it
-     delivers, what its demo will show, whether it is a one-way or a two-way
-     door, and what it depends on; and the first waypoint in full unless it is a
-     two-way door. Add a "Waypoint: <name>" subsection for each later waypoint when it
-     starts, as reference/map-and-waypoints.md describes.
+     delivers, what its demo will show, whether its course is committed or reversible,
+     and what it depends on; and the first waypoint in full unless it is on a reversible
+     course. Add a "Waypoint: <name>" subsection for each later waypoint when it starts,
+     as reference/map-and-waypoints.md describes.
      Each waypoint states the promises the code must keep, not the code. For each component: its
      responsibility; the contracts it must keep (interfaces, schemas,
      invariants, error behavior); the areas expected to change, naming a file
      only where a contract lives in it. Then the build order, with
      dependencies and checkpoints. File-by-file changes go in the
-     implementation log and the code review, not here. Mark any unverified path
+     Ship's Log and the code review, not here. Mark any unverified path
      "(proposed, unverified)" until repository inspection confirms it. -->
 
 ## Demo plan

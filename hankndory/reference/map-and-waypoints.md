@@ -1,43 +1,47 @@
-# The Map and its waypoints, and two-way doors
+# The Map, its waypoints, and their courses
 
-`SKILL.md` points here from "Size the change before choosing a gate set" and "Detailed implementation". Code is cheap for an agent to write, and keeping a project coherent is expensive, because agents forget everything between conversations. So design first only what is hard to undo, and design each stretch of the work when it starts, using what the last stretch taught.
+`SKILL.md` points here from "Size the change before choosing a gate set" and "Detailed implementation". The Map records what future crew sessions need to know without depending on the design conversation. Design hard-to-undo work first, and detail each waypoint when it starts.
 
-## Two-way and one-way doors
+<a id="two-way-and-one-way-doors"></a>
 
-A **two-way door** is a change that reverting its commits fully undoes. It changes no user, production, or shared data, and no shared environment. It publishes, deploys, and sends nothing to users or outside the project. It changes no contract that others already rely on, adds no infrastructure or paid resource, changes no secret, credential, or pipeline that can deploy, and touches nothing under "Always standard". Examples are user-interface work, internal code, and experiments behind a switch that is off by default. Everything else is a **one-way door**. When unsure, treat it as a one-way door.
+## Reversible and committed courses
 
-Build a two-way door first, and write its design as built. Design a one-way door first, and build it only once its design is approved. Gill marks each waypoint's door in the Map; Step 6 and Bruce's review each check that a waypoint marked two-way really is one. If a two-way-door waypoint turns out to need a one-way door, stop that part, keep its branch unmerged, and design and approve that part as a one-way-door waypoint.
+A **reversible course** (two-way door) is a change that reverting its commits fully undoes. It changes no user, production, or shared data, and no shared environment. It publishes, deploys, and sends nothing to users or outside the project. It changes no contract that others already rely on, adds no infrastructure or paid resource, changes no secret, credential, or pipeline that can deploy, and touches nothing under "Always standard". Examples are isolated user-interface work, internal code, and experiments behind a switch that is off by default, provided they meet those conditions. Everything else is a **committed course** (one-way door). When unsure, choose a committed course. The Status values stay `risk: two-way` and `risk: one-way` respectively.
+
+Build on a reversible course first, and write its design as built. Design a committed course first, and build it only once its design is approved. Gill marks each waypoint's course in the Map; Step 6 and Bruce's review each check that a course marked reversible really is. If a waypoint on a reversible course turns out to require a committed course, stop that part, keep its branch unmerged, and design and approve that part before building it.
 
 ## The Map
 
 The Map is the design document as written before building starts: every section of `reference/design-doc-template.md`, with Detailed implementation holding:
 
 - the contracts that cross waypoints or that other systems rely on;
-- the waypoints, in order, one line each: what the waypoint delivers, what its demo will show, whether it is a one-way or a two-way door, and what it depends on;
-- the first waypoint in full, unless it is a two-way door.
+- the waypoints, in order, one line each: what the waypoint delivers, what its demo will show, whether its course is committed or reversible, and what it depends on;
+- the first waypoint in full, unless it is on a reversible course.
 
-The Map is not the charter. The charter says how the voyage is run: who decides what, the budget, and the pace. The Map says what is being built and the promises that hold across it. A waypoint usually matches one of the charter's milestones. With waypoints, `Status` records each waypoint's door and state, as `Waypoint <name>: <state>`.
+The Map is not the charter. The charter says how the voyage is run: who decides what, the budget, and the pace. The Map says what is being built and the promises that hold across it. A waypoint usually matches one of the charter's milestones. With waypoints, `Status` records each waypoint's course and state, as `Waypoint <name>: <state>`.
 
 ## Waypoints
 
-Waypoints, formerly called legs, are milestones reached with a demo. Call the work leading to one the run to that waypoint. Keep old `Leg <name>:` status lines readable, but write new ones as `Waypoint <name>:`. Before the run to a one-way-door waypoint starts, Gill writes its section under Detailed implementation, following that section's rules in `SKILL.md`, plus the acceptance criteria Ray tests, as `reference/crew.md` describes. Before the run to a two-way-door waypoint starts, Gill writes only its acceptance criteria. Gill writes from the Map and from what earlier waypoints taught, and writes nothing that breaks a Map promise without following Step 8's rule for a broken promise.
+Waypoints, formerly called legs, are milestones reached with a demo. Call the work leading to one the run to that waypoint. Keep old `Leg <name>:` status lines readable, but write new ones as `Waypoint <name>:`. Before work on a committed course starts, Gill writes its section under Detailed implementation, following that section's rules in `SKILL.md`, plus the acceptance criteria Ray tests, as `reference/crew.md` describes. Before work on a reversible course starts, Gill writes only its acceptance criteria. Gill writes from the Map and from what earlier waypoints taught, and writes nothing that breaks a Map promise without following Step 8's rule for a broken promise.
 
-- **One-way-door waypoint:** run Gill's checks on the new section, then one review of Steps 6 and 7 scoped to that waypoint, reading the rest of the document for context, in the pace's reviewer layout: a scoped `dory-pass`, or separate reviewers at careful pace. Its critic rounds follow Step 6's limit for a waypoint. Build once the review has no blocking finding, Step 7 says `READY`, and the waypoint is approved as "Pick the pace" says: by the charter at light or fast pace, otherwise explicitly by the user. Record the approval under Human approval with the waypoint's name. A waypoint that touches anything under "Always standard" needs the charter to name that item, or the user's explicit approval of that waypoint.
-- **Two-way-door waypoint:** Hank starts building at once, at every pace, on a branch that is not shared or default, from the Map's line for the waypoint and its acceptance criteria. When the waypoint is built, Gill writes its section as built, and Bruce's code review checks the code against it and the Map. The Map's approval covers it while it stays inside the Map's contracts and the charter.
+- **Committed course:** run Gill's checks on the new section, then one review of Steps 6 and 7 scoped to that waypoint, reading the rest of the document for context, in the pace's reviewer layout: a scoped `dory-pass`, or separate reviewers at careful pace. Its critic rounds follow Step 6's limit for a waypoint. Build once the review has no blocking finding, Step 7 says `READY`, and the waypoint is approved as "Pick the pace" says: by the charter at light or fast pace, otherwise explicitly by the user. Record the approval under Human approval with the waypoint's name. A waypoint that touches anything under "Always standard" needs the charter to name that item, or the user's explicit approval of that waypoint.
+- **Reversible course:** Hank starts building at once, at every pace, on a branch that is not shared or default, from the Map's line for the waypoint and its acceptance criteria. When the waypoint is built, Gill writes its section as built, and Bruce's code review checks the code against it and the Map. The Map's approval covers it while it stays inside the Map's contracts and the charter.
 
 Nothing merges into a shared or default branch, or deploys, until the Map is approved, the waypoint's acceptance tests pass, and its Step 9 review is clean. Merging stays reserved unless the charter delegates it.
 
-When a waypoint is reached, shrink its section to what later waypoints rely on, and move the rest to the implementation log, except decisions, which stay in the Decision log, so the document stays within the "Length limit". A design that never defined milestones counts as one one-way-door waypoint, unless `Status` records otherwise.
+When a waypoint is reached, shrink its section to what later waypoints rely on, and move the rest to the Ship's Log, except decisions, which stay in the Decision log, so the document stays within the "Length limit". A design that never defined milestones counts as one waypoint on a committed course, unless `Status` records otherwise.
 
-## A change that is all two-way doors
+<a id="a-change-that-is-all-two-way-doors"></a>
 
-When every waypoint is a two-way door, the Map is short: Product contract for user-facing work, Problem, Goals and non-goals, Requirements and acceptance criteria, and the contracts others rely on, with every other section "Not applicable yet". No Dory pass runs before building. Building and Ray's acceptance tests start at once. Once built, Gill completes the document as built, and one `dory-pass` under light-pace rules reviews it while Bruce reviews the code, at the same time. Approval then comes after building and approves merging, given by the user, or by the charter at light or fast pace.
+## A change with only reversible courses
+
+When every waypoint is on a reversible course, the Map is short: Product contract for user-facing work, Problem, Goals and non-goals, Requirements and acceptance criteria, and the contracts others rely on, with every other section "Not applicable yet". No Dory pass runs before building. Building and Ray's acceptance tests start at once. Once built, Gill completes the document as built, and one `dory-pass` under light-pace rules reviews it while Bruce reviews the code, at the same time. Approval then comes after building and approves merging, given by the user, or by the charter at light or fast pace.
 
 This is the default for a greenfield user-facing product whose first waypoint is a playable slice. Running a full document gate before that slice exists is a method violation, not rigor.
 
 ## The user-facing Waypoint 0
 
-For user-facing work, Waypoint 0 is the playable slice built from the product contract and shown in Demo 0, as `reference/product-contract.md` describes. Waypoint 1 and later add visible capability without breaking earlier demo checks. Waypoint 0 is a two-way door unless the slice touches an "Always standard" item.
+For user-facing work, Waypoint 0 is the playable slice built from the product contract and shown in Demo 0, as `reference/product-contract.md` describes. Waypoint 1 and later add visible capability without breaking earlier demo checks. Waypoint 0 is on a reversible course unless the slice touches an "Always standard" item.
 
 - Build it before the full Map is detailed.
 - Show it to the user with a demo artifact.
