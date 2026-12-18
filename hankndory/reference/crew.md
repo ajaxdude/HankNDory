@@ -68,6 +68,12 @@ If an exact-commit review is queued behind a reviewer's current turn, tell
 the reviewer to finish that turn and end it so the review can open. Do not
 count the queue notice as a verdict or silently skip independent review.
 
+Bind the verdict to the full change commit and the full destination base
+commit. If either moves before merge, review the new exact change against
+the new base; do not carry the verdict forward. Merge in queue arrival
+order unless the user sets a different priority. A place in line is not
+permission to merge.
+
 ## Bailey measures
 
 Bailey is the beluga whose echolocation finds what nobody can see. In HankNDory, Bailey runs the spikes of Step 3b and any experiment the design calls for, and gathers the measures the Testing and evaluation section and the final objective name.

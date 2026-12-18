@@ -140,6 +140,12 @@ Dory's update says what the user could last see and whether the user accepted it
 
 When the final objective is met, or the user stops the voyage, Marlin writes a retro of three to six plain lines: what went well, what slowed the voyage and roughly how much time it cost, and what to change next time, in the charter, in the project, or in this skill. Record it in the charter's history file and post it like a demo, with the last update linking to it. A change to this skill is a proposal for the user, never made by the voyage itself.
 
+Take the elapsed minutes and time sinks from the event log. Cite the events
+or time range, and say when timing was not measured. Label a suspected cause
+`inference`; say what observation supports it. For a change to the harness,
+propose a measurable check, not a claim that the change will work. See
+`reference/shakedown.md`.
+
 ## Back up at every gate
 
 When a gate closes, and when approval or a handoff happens, commit and push to the backup remote: each design document and its history file, the charter and its history file, and the working branches. This guards against losing a machine mid-voyage. Pushing to the backup remote is delegated; merging into a shared or default branch stays reserved. Push only branches that are not shared or default, never force-push, and never push to a remote where a push deploys. If the project's own remote is public or isn't the user's, push the design documents, the charter, and their history files only to the backup remote. With no backup remote named, skip the backup and say so in the digest.

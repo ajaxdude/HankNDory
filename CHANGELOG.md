@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.24 (2026-12-17)
+
+- **Rehearse before a long voyage.** Use the exact setup and brief, set GO checks before starting, stop on the first miss, and keep archives out of the next crew's context.
+- **Measure the retro.** Take minutes and delays from the event log; call proposed causes inference.
+- **Test the harness before promoting a change.** Pin the run identity, replay archives before changing the scorer, and require measured evidence.
+- **Upgrade engines between voyages.** Keep the version in one descriptor and check that the new release works; give a new engine its own evidence.
+- **Book a maintenance window.** No maintenance or tests share a machine with a live voyage.
+- **Review the exact change.** A moved base needs fresh review; merge in arrival order unless the user sets another priority.
+
 ## 2.23 (2026-12-17)
 
 - **Use waypoints, formerly called legs.** Waypoint 0 is the playable slice shown in Demo 0; Waypoint 1 and later each end in their own demo. The work before each is the run to that waypoint. Old links and `Leg <name>:` status lines still work.

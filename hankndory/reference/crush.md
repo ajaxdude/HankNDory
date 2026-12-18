@@ -47,6 +47,11 @@ Sessions ask Crush by message, or through a queue tool on each machine if the us
 
 A session releases its grant as soon as the work ends or fails. A waiting session ends its turn, and the grant message, or the queue tool, wakes it.
 
+On the same machine, book maintenance and test runs separately from a live
+voyage. Do not start a voyage while that work holds the machine, and do not
+start that work while the voyage is live. Give the machine back before the
+next booking; idle-looking gaps in a voyage are not a maintenance window.
+
 Crush also handles:
 
 - **Crashed sessions:** a grant is tied to a live session or to regular check-ins, with a time limit. A crashed session's grant is freed at the next check, but any processes it left running still count until they exit.

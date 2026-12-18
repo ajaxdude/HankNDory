@@ -2,7 +2,7 @@
 
 **A structured design-validate-implement method for building software with AI coding agents, named for Pixar characters: Dory, Marlin, Crush, Bruce, Mr. Ray, Jacques, and Gill from *Finding Nemo*, and Hank and Bailey from its sequel, *Finding Dory*.**
 
-This is version 2.23. [CHANGELOG.md](./CHANGELOG.md) lists what changed in each version.
+This is version 2.24. [CHANGELOG.md](./CHANGELOG.md) lists what changed in each version.
 
 HankNDory is an **[Agent Skill](https://agentskills.io/specification)**: a `SKILL.md` file (plus supporting reference material) that an AI coding agent loads and follows as an explicit workflow, instead of designing and coding a feature in one continuous, memory-biased conversation. It exists to stop a common failure mode of AI-assisted development: an agent (and the human driving it) becoming anchored to unstated assumptions that only ever lived in one long chat, producing a design that looks solid in the room but falls apart the moment someone (or something) reads it cold.
 
@@ -271,6 +271,7 @@ HankNDory/
 - **`hankndory/reference/marlin.md`**: the charter, how Marlin sorts decisions, the digest that replaces one-at-a-time questions, the plain-words rule with good and bad examples, Dory's update, demos, the retro, and starting all allowed work at once, in parallel.
 - **`hankndory/reference/one-off-checklist.md`**: the one-page checklist used instead of the design method for a one-off operation, such as a download or a one-time cleanup.
 - **`hankndory/reference/ship-evidence.md`**: how a close-out is written: claims bound to files, commands and gate verdicts, the three verdicts, why a fake cannot prove the product, the frozen criteria that stop a narrowing ratchet, the attacker pass, and what must be written down before work runs.
+- **`hankndory/reference/shakedown.md`**: rehearse before a long voyage, decide GO from evidence, and test harness changes against archived runs.
 - **`hankndory/reference/plain-speech-checklist.md`**: the checklist Gill applies to prose sections at the end of Phase 2, adapted from the [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md) skill for design-document writing.
 - **`hankndory/tools/design-lint.py`**: a standard-library checker for a design document's `Requirements and acceptance criteria` section: one `shall` per requirement in an EARS-shaped sentence with a `Because` reason, stable requirement and Verify IDs, `Verify` blocks whose `Expect` clauses each name one observation, and vague words, sentence length, and numbers with bounds and sources inside `Expect` clauses. Gill's pre-flight scan runs it on every candidate commit; false findings are reported, never satisfied by renaming a thing. `python3 tools/design-lint.py --self-test` checks the checker itself.
 - **`hankndory/`** is deliberately nested one level below the repository root (rather than living at the root itself) because `gh skill` and several other skill-discovery tools only scan for `*/SKILL.md`, not a `SKILL.md` at the very top of a repository.
