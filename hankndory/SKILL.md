@@ -142,7 +142,7 @@ A deployment may bind crew roles to persistent seats. A seat is a conversation p
 
 Marlin may hold a dedicated per-voyage seat. Dory may hold a dedicated design-review seat. A deployment that requires a Dory seat pauses the gate and re-hires Dory when the seat is absent; it does not substitute the designer. The Dory phases still start in fresh contexts, so a Dory seat must not reuse one gate's conversation for another.
 
-An engine is capacity, not a seat. Several characters may share one engine or one model. A single-model deployment runs roles one at a time, but each role still has its own conversation and prompt. Reviewers on the same model are less independent, and the charter must say so.
+An engine is capacity, not a seat. Several characters may share one engine or one model. A single-model deployment runs roles one at a time, but each role still has its own conversation and prompt. Reviewers on the same model are less independent, and the charter must say so. For a qualified voyage, the charter's Cost line names the same pinned crew engine and model for both tiers, with their separate effort, as `reference/cost.md` describes.
 
 A yolo deployment keeps every required seat standing: a missing seat is repaired, and the charter approves the roster repair without putting an approval question to the user.
 

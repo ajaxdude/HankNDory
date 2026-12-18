@@ -6,7 +6,7 @@
 - **Measure the retro.** Take minutes and delays from the event log; call proposed causes inference.
 - **Test the harness before promoting a change.** Pin the run identity, replay archives before changing the scorer, and require measured evidence.
 - **Upgrade engines between voyages.** Keep the version in one descriptor and check that the new release works; give a new engine its own evidence.
-- **Book a maintenance window.** No maintenance or tests share a machine with a live voyage.
+- **Book a maintenance window.** Maintenance and tests outside a live voyage do not share its machine.
 - **Review the exact change.** A moved base needs fresh review; merge in arrival order unless the user sets another priority.
 
 ## 2.23 (2026-12-17)

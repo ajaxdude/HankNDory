@@ -15,8 +15,10 @@ For the strong tier, prefer the model family with the lowest cost per unit of wo
 
 An engine is capacity, not a seat. Several characters may share one engine, and a single-model deployment may run every role through one model, one request at a time. Each role still gets its own conversation and role prompt, and every Dory review still starts fresh. Sharing a model weakens the independence of roles that must check each other, so the charter must name that limit. A helper and a reviewer on the same model still cost two calls and two contexts; the saving is in weights, not in review isolation.
 
-For a qualified voyage, pin one crew engine and model for the run, recorded
-with the other evidence. Adopt engine releases promptly between voyages.
+For a qualified voyage, pin one crew engine and model for the run. The charter's
+Cost line names that same model for both tiers, with their separate effort and
+isolated reviews. Record the pin with the other evidence. Adopt engine releases
+promptly between voyages.
 Keep the engine version in one deployment descriptor. Before switching, check
 that it loads the model, calls tools, returns structured output, reuses cached
 work beyond the shared prefix, and meets the first-reply time limit. A small
