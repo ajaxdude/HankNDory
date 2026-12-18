@@ -76,7 +76,7 @@ permission to merge.
 
 ## Bailey measures
 
-Bailey is the beluga whose echolocation finds what nobody can see. In HankNDory, Bailey runs the soundings (spikes) of Step 3b and any experiment the design calls for, and gathers the measures the Testing and evaluation section and the final objective name.
+Bailey is the beluga whose echolocation finds what nobody can see. In HankNDory, Bailey runs the soundings (spikes) of Step 3b, each within its tide window (timebox), and any experiment the design calls for, and gathers the measures the Testing and evaluation section and the final objective name.
 
 For each sounding, experiment, model, or dataset the voyage produces, Bailey writes a card of at most one page, kept next to the design, such as `docs/cards/<name>.md`:
 
@@ -84,7 +84,7 @@ For each sounding, experiment, model, or dataset the voyage produces, Bailey wri
 - how it was measured, on what data or setup, so someone else could repeat it;
 - the results, with numbers;
 - the limits, and what the results do not show;
-- what it decides for the design.
+- what it decides for the design, or `no answer` when the tide window closed first, with what was learned.
 
 The design lists each card it cites in Referenced files, and cites it as evidence instead of restating it. Bailey's latest measures go into each demo.
 

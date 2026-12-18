@@ -16,7 +16,8 @@ The Map is the design document as written before building starts: every section 
 
 - the contracts that cross waypoints or that other systems rely on;
 - the waypoints, in order, one line each: what the waypoint delivers, what its demo will show, whether its course is committed or reversible, and what it depends on;
-- the first waypoint in full, unless it is on a reversible course.
+- the first waypoint in full, unless it is on a reversible course;
+- the hazard chart (risk register), in Risks and mitigations.
 
 The Map is not the charter. The charter says how the voyage is run: who decides what, the budget, and the pace. The Map says what is being built and the promises that hold across it. A waypoint usually matches one of the charter's milestones. With waypoints, `Status` records each waypoint's course and state, as `Waypoint <name>: <state>`.
 
@@ -48,4 +49,31 @@ For user-facing work, Waypoint 0 is the playable slice built from the product co
 - Write its design as built after it exists.
 - Only after the slice is accepted does the Map detail the internals.
 
-A demo is part of the waypoint's definition of done. A waypoint without a URL, screenshot, recording, or runnable file is not done, even when every test is green.
+A demo is part of the waypoint's seaworthy checklist. A waypoint without a URL, screenshot, recording, or runnable file is not done, even when every test is green.
+
+## The seaworthy checklist
+
+The seaworthy checklist (Definition of Done) is one list, shared by every waypoint. A waypoint is done only when every line holds, at the commit that merges:
+
+- Ray's sea trials (acceptance tests) pass, and every Verify ID in the waypoint has its named test;
+- the hull inspection (Step 9) is clean;
+- the demo runs: its command, or for user-facing work its demo artifact, as the Demo plan names it;
+- the Ship's Log has the waypoint's entry;
+- the wake trail is whole for every requirement the waypoint serves.
+
+A charter or design may add lines; it never removes one. A waypoint missing a line is reported as not done, naming the missing line.
+
+## The hazard chart
+
+The hazard chart (risk register) is the Risks and mitigations section of the Map: a short list of known hazards, most severe first. Each hazard names:
+
+- the hazard, in one sentence;
+- its owner, a role such as Gill, Hank, Bailey or Crush;
+- its trigger: the observable sign that it is happening, such as a failing check, a measure crossing a bound, or a date passing;
+- the mitigation, or the reason the risk is accepted.
+
+A sounding that ends without an answer adds a hazard. Marlin checks the triggers at each wake-up; a triggered hazard goes to its owner, into the next watch report, and, when its mitigation needs a reserved decision, into the digest. Remove a hazard once it can no longer happen, and say why in the Decision log.
+
+## The wake trail
+
+The wake trail (traceability) is the path from each requirement to the proof that it works: requirement `R<n>`, the design element that serves it, Ray's test named with its Verify ID `V<n>.<m>`, and the demo that exercises it. It uses the IDs the requirement format already gives; there is no separate matrix to maintain. Hank names the Verify IDs each change serves in the Ship's Log, and the Demo plan names the Verify IDs each demo exercises. A requirement whose trail breaks, for example a Verify ID with no test or a test no demo exercises, is a hull-inspection finding.

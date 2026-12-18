@@ -32,6 +32,8 @@ Write it with the user once, at kickoff, in its own file, such as `docs/charter.
 - **Cost:** the models and efforts for the strong and helper tiers, and any change to the rest of `reference/cost.md`. Without this line, that file's defaults apply, and Marlin names the models it uses for each tier in the next digest.
 - **Parallel streams:** any limit the user sets on how many sub-agents or sessions run at once, besides the conversation acting as Gill, counting reviewers and checks. Without one, the cap of three in `reference/cost.md` applies. A charter without this line needs no new version.
 - **Shared machines:** each machine the voyage uses that other projects also use, which the user's Crush routes, as `reference/crush.md` describes. A charter without this line needs no new version, but heavy work on a shared machine still asks the user's Crush.
+- **Load line:** how many finished pieces of work, such as a design draft awaiting Dory or a built waypoint awaiting the hull inspection, may wait for review before new drafting or building stops. It is 2 unless the user sets another. A charter without this line needs no new version.
+- **Sounding window:** the default tide window for a sounding. It is 2 hours unless the user sets another. A charter without this line needs no new version.
 - **Backup remote:** where Marlin pushes the backups "Back up at every gate" describes. If the project's own remote is public or isn't the user's, ask the user for a private one.
 
 ## Sort each decision
@@ -178,6 +180,10 @@ Run independent streams at the same time, up to the cap in `reference/cost.md`, 
 - Every stream counts toward the budget. When the charter's stream limit is reached, run first the streams that bring the final objective closest. When the remaining work no longer fits the budget, escalate as "Escalate early" describes.
 
 At each check-in, whenever a stream or batch returns, a digest or update goes out, or the hourly wake-up runs, check that nothing allowed is sitting idle, and start it while fewer than three run, as `reference/cost.md` sets. Stop only when every remaining step depends on a reserved answer, and say so in the digest.
+
+## Keep under the load line
+
+The load line (work-in-progress limit) caps work waiting for review, not work in flight. When the number of finished pieces waiting for review reaches the charter's load line, start no new design draft and no new waypoint; put the free capacity on what is waiting instead: run its review, fix its findings, or unblock it. Research, soundings, tests and docs for work already started may still run. When the waiting count drops below the line, new work starts again at once. Report the waiting count in the watch report while it is at the line.
 
 ## Escalate early
 

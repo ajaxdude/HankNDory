@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.25 (2026-12-18)
+
+- **Keep under the load line (WIP limit).** No new design draft or waypoint starts while the charter's number of finished pieces wait for review; the default is 2.
+- **Close the tide window (timebox).** Every sounding has a window, 2 hours unless the charter sets one; an unanswered question goes on the hazard chart and into the digest, defaulting to the safer committed course.
+- **Pass the seaworthy checklist (Definition of Done).** One list for every waypoint: sea trials pass, hull inspection clean, demo runs, Ship's Log entry, wake trail whole.
+- **Keep a hazard chart (risk register).** Risks and mitigations lists each hazard with an owner, a trigger and a mitigation; Marlin checks the triggers at each wake-up.
+- **Follow the wake trail (traceability).** Requirement, design element, Verify ID test and demo stay linked through the existing IDs; a break is a hull-inspection finding.
+
 ## 2.24 (2026-12-17)
 
 - **Rehearse before a long voyage.** Use the exact setup and brief, set GO checks before starting, stop on the first miss, and keep archives out of the next crew's context.

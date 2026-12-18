@@ -112,7 +112,9 @@
      Ray names each acceptance test with the Verify ID it implements, for
      example "V1.2 lockout after three failures", so coverage of the
      promises is checkable without reading the design. Each test asserts
-     the Expect, not the shall sentence. -->
+     the Expect, not the shall sentence. Requirement, design element,
+     Verify ID, test and demo form the wake trail (traceability) that
+     reference/map-and-waypoints.md describes. -->
 
 ## Technical plan
 
@@ -154,6 +156,7 @@
 <!-- For user-facing work, the first waypoint is a playable slice, and every
      user-facing waypoint ends with a demo artifact: URL, screenshot or recording,
      run command, three-step script, checks, and the user's verdict. Name the
+     Verify IDs each demo exercises, so the wake trail reaches the demo. Name the
      first slice, who presents it, and the demo artifact it will produce.
      When the boss is absent or the pace is yolo, name how the demo council
      will choose the next slice. State "Not applicable" with a reason
@@ -180,8 +183,10 @@
 
 ## Risks and mitigations
 
-<!-- Known risks ranked by severity, each with a concrete mitigation or an
-     explicit accepted-risk rationale. -->
+<!-- The hazard chart (risk register). Known hazards ranked by severity,
+     each with an owner (a role), a trigger (the observable sign that it is
+     happening), and a concrete mitigation or an explicit accepted-risk
+     rationale. See reference/map-and-waypoints.md. -->
 
 ## Open questions
 

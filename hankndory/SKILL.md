@@ -3,10 +3,10 @@ name: hankndory
 description: apply the hank-and-dory method to design, validate, implement, and review software features with ai. use when starting or changing a feature, creating a design document before coding, testing whether a design is self-contained in a fresh session, reviewing implementation readiness, implementing from an approved design, performing an adversarial code review, or bootstrapping hierarchical readme context for an existing codebase. design and approve hard-to-undo changes before building them, and treat the validated design document as the source of truth.
 license: MIT
 metadata:
-  version: "2.24"
+  version: "2.25"
 ---
 
-# HankNDory 2.24: The Hank & Dory Method
+# HankNDory 2.25: The Hank & Dory Method
 
 Named for the fish who forgets everything yet still finds her way by trusting what is written down. Use a context-rich **Gill phase** to co-design a feature and create its source-of-truth design document. Gill has the whole tank mapped out and refuses to move until the plan is sound. Use independent, context-free **Dory phases** to test whether that document is complete, critical, and implementation-ready on its own. Dory has no memory of the Gill conversation and must trust only what is written down. A **Hank** role builds what the design promises: the septopus who carries the plan out with his own hands, from the document alone, because he never saw the design conversation. A **Marlin** role keeps the whole voyage moving toward Nemo, the final objective the user sets. It starts all allowed work at once, in parallel, up to three at a time by default, and never waits on the user for anything the user has delegated. A **Crush** role routes heavy work onto the machines the user shares across projects, and gathers every voyage's updates into one report, posted every hour, quiet or not. **Ray** writes the sea trials (acceptance tests) from the design's promises, **Bruce** runs the hull inspection (adversarial code review) as an attacker would, **Bailey** runs soundings (spikes) and experiments and measures the results, and **Jacques** the cleaner shrimp checks every running stream, and catches a stall before it eats hours, as `reference/crew.md` describes. Design first what is hard to undo, and build first what is easy to undo, as `reference/map-and-waypoints.md` describes.
 
@@ -27,7 +27,7 @@ Named for the fish who forgets everything yet still finds her way by trusting wh
 13. Numbers from evidence: every number in a design document carries a bound or range with its source, or an `(exact)` mark; a number from memory is a guess. Keep each calculation as a runnable file in the repository and cite the file, so the number recomputes when an input changes.
 14. One word, one meaning: add each word the design invents or specializes to the document's Glossary before first use, give it one meaning there, and use that name in requirements, contracts, and test names.
 15. A deployment may bind a role to a dedicated seat. A seat carries its role prompt and no other role's authority; the charter and deterministic checks remain the authority.
-16. For user-facing work, the product is the source of truth. Write a product contract with the user, build a playable slice first, and treat a waypoint as done only when its demo artifact exists; see "User-facing work: show the product".
+16. For user-facing work, the product is the source of truth. Write a product contract with the user, build a playable slice first, and treat a waypoint as done only when its demo artifact exists; see "User-facing work: show the product". Every waypoint, user-facing or not, is done only when it passes the seaworthy checklist (Definition of Done) in `reference/map-and-waypoints.md`.
 17. A close-out is evidence, not a summary: every claim binds to a file, a command with its exit code, or a gate verdict at the shipped version, or it is marked `inference` with its basis. Each acceptance criterion ends `pass`, `fail`, or `not-measured`, and a gap ships only as a named gap. Evidence from a mock, a fixture port, or a `spikes/` path can never prove a `pass`, the criteria come from the frozen document's own bytes, and one seat answers in writing how this ship would pass if it were fake. See `reference/ship-evidence.md`.
 18. Write in-flight work down before it runs, and make the next process name what it lost: a gate wave on disk before dispatch, a leftover wave turned into a no-verdict gate plus the exact re-run command, and a log line for every dispatch and answer. A run with no trace cannot be told apart from one that never started.
 19. A pace is a table, not a label: its gates, waves, caps, timeouts and context threshold move monotonically along yolo, fast, balanced and careful, and a test asserts that ordering because it drifts.
@@ -135,6 +135,8 @@ Marlin crossed an ocean to find Nemo and never stopped to wait. Marlin is a role
 - Ask through one digest at a time, in a way that does not stop work, and meanwhile start everything allowed at once, in parallel, as `reference/marlin.md` describes. Give every question its recommendation first, then two to four plain sentences of context: what it is, why it needs deciding now, and what each option changes for the user.
 - Send or post the watch report, a table with a Status row (LGTM, Blocked, or Defects), what was just done, what is happening now in each stream, what comes next, and the share done with the forecast finish, only when there is new progress; an hourly wake-up checks, and waiting is not progress. Write everything addressed to the user in plain words, naming things instead of using internal labels. Open each digest with where the voyage stands, and escalate as soon as the deadline or budget is at risk. Back up at every gate, send a demo artifact at every milestone, and write a retro when the voyage ends, as `reference/marlin.md` describes. A demo without an artifact is not a demo. When the boss is absent or the pace is yolo, open a demo council before the next waypoint, as `reference/product-contract.md` describes. At kickoff, make sure the user's one Crush exists, creating it if not. Crush gathers every voyage's updates into one report for the user, and heavy work on a shared machine is booked through it, as `reference/crush.md` describes.
 - Start Jacques at each hourly wake-up to check every running stream, and act on his report, as `reference/crew.md` describes.
+- Keep work under the load line (work-in-progress limit): no new design draft or waypoint starts while the charter's number of finished pieces still wait for review, as `reference/marlin.md` describes. Finish and review before starting more.
+- At each wake-up, check the triggers on the Map's hazard chart (risk register), and hand a triggered hazard to its owner, as `reference/map-and-waypoints.md` describes.
 
 ## Deployment seats and prompts
 
@@ -214,12 +216,14 @@ If the conversation becomes agreeable without adding scrutiny, explicitly reset 
 
 Before writing a long design, ask whether a cheap, real test could settle the assumption with the weakest evidence, such as whether a library supports a needed feature or a tool works on the target platform. If one could, have Bailey run it as a sounding, as `reference/crew.md` describes:
 
-- set a time limit before starting, and stop when it runs out;
+- set its tide window (timebox) before starting: the charter's sounding window, or 2 hours if the charter sets none; stop when it closes;
 - keep the sounding's code out of the production codebase, never merge it, and throw it away when done;
 - stay within the user's operating limits, and ask first if the test needs anything they have not allowed;
 - record the question, how it was tested, and the result in Bailey's card, with enough detail to judge the result without the sounding code, list the card in Referenced files, and cite it in the design.
 
-If no cheap test exists, keep the assumption as an open question or a risk and continue.
+When the tide window closes without an answer, do not extend it. Bailey records `no answer` on the card with what was learned, the assumption goes on the hazard chart, and Marlin puts it in the digest as a reversible question whose default is the safer course: treat the waypoint that depends on it as a committed course. Work that does not depend on it carries on.
+
+If no cheap test exists, keep the assumption as an open question or put it on the hazard chart, and continue.
 
 ## Step 4: Propose the first technical approach
 
@@ -468,8 +472,8 @@ Hank is the coder: he starts from the design document and its referenced files, 
 3. Make the smallest coherent change that satisfies the design.
 4. Add or update tests alongside each change, and run Ray's sea trials without changing them.
 5. Run relevant formatters, linters, type checks, unit tests, integration tests, and build checks available in the repository.
-6. Compare the implementation against every acceptance criterion. A waypoint is done when Ray's tests pass, its Step 9 review is clean, and a user-facing waypoint has its demo artifact; Marlin then sends it.
-7. Keep a concise Ship's Log outside the design document, mapping each change to the files it touched and the design section it serves.
+6. Compare the implementation against every acceptance criterion. A waypoint is done when it passes the seaworthy checklist (Definition of Done) in `reference/map-and-waypoints.md`; Marlin then sends it.
+7. Keep a concise Ship's Log (implementation log) outside the design document, mapping each change to the files it touched and the design section it serves, and naming the Verify IDs the change serves, so the wake trail (traceability) stays whole.
 8. Sort each discovery by whether it keeps the design's promises: its contracts, invariants, security and privacy rules, user-visible behavior, and scope.
    - If it keeps them, decide, add one line to the Ship's Log, and continue. The code review covers it.
    - If it breaks one, pause the work that depends on it and revise only that part of the design. Run Gill's checks on the revision and one critic round scoped to it, a scoped `dory-pass` at fast or yolo pace, and resume once a critic round on it has no blocking findings. Rerun Steps 5, 5b, and 7 only if the revision changes the Problem, the Goals, or the overall approach; at fast pace, those steps join the same pass. Approval carries over unless the revision leaves the charter. The charter may grant extra critic rounds for this step; otherwise the lifetime limit applies.
@@ -490,8 +494,8 @@ Inspect:
 - performance and capacity regressions;
 - compatibility and migration risks;
 - brittle or inadequate tests;
-- a Verify ID with no acceptance test, or a test that asserts the `shall` sentence instead of observing the `Expect` it names;
-- broken contracts, and changes outside the areas the design expected that no implementation-log line explains;
+- a Verify ID with no acceptance test, or a test that asserts the `shall` sentence instead of observing the `Expect` it names; a break anywhere in the wake trail, from requirement to design element to test to demo;
+- broken contracts, and changes outside the areas the design expected that no Ship's Log line explains;
 - comments where intent, invariant, tradeoff, or non-obvious logic is not self-evident.
 
 Do not require comments every 10 lines mechanically. Require comments where they preserve design intent or explain non-obvious constraints; prefer clearer code over compensating comments.
