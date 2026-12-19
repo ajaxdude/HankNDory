@@ -2,7 +2,7 @@
 
 Gill follows these steps as "Keep Gill's conversation short" in `SKILL.md` describes. The handoff moves Gill's working record into the files, so a new Gill conversation can start from the files alone.
 
-Only one conversation acts as Gill at a time: the one named in the newest handoff entry marked `Taken over`, or the Phase 1 and 2 conversation before any handoff. Only that conversation revises the design document, starts a batch, plays Marlin, sends the user a digest, or posts or sends the watch report (status update). A conversation that has handed off never acts as Gill again. If a message reaches it later, it points the sender to the current Gill.
+Only one conversation acts as Gill at a time: the one named in the newest handoff entry marked `Taken over`, or the Phase 1 and 2 conversation before any handoff. Only that conversation revises the design document, starts a batch, plays Marlin, sends the user a digest, or posts or sends the status update. A conversation that has handed off never acts as Gill again. If a message reaches it later, it points the sender to the current Gill.
 
 ## When the batch returns
 

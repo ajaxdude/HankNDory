@@ -73,7 +73,7 @@ Crush also handles:
 
 ## The combined report
 
-Dory is the voice of each workstream's update: the plain table, Status, Just done, Happening now, Next, and Progress, that "The watch report" (status update) in `reference/marlin.md` describes. Each workstream writes one from its coordinating conversation when it has new progress, and nothing when it has none, such as when it is only waiting or a job is still running. Where it goes is set by the Updates line, as "The charter" in `reference/marlin.md` describes. Crush gathers them all into one report.
+Dory is the voice of each workstream's update: the plain table, Status, Just done, Happening now, Next, and Progress, that "The status update" in `reference/marlin.md` describes. Each workstream writes one from its coordinating conversation when it has new progress, and nothing when it has none, such as when it is only waiting or a job is still running. Where it goes is set by the Updates line, as "The charter" in `reference/marlin.md` describes. Crush gathers them all into one report.
 
 **Collecting.** Every hour, Crush reads the newest update of each workstream that posts its own, read-only, where the tooling lets it read other sessions. It reads only real update tables in the workstream's own messages, starting from the newest, never prompts or text that describes the format. A workstream whose updates go to Crush, or that Crush can't read, sends Crush each update, and Crush takes its row from those messages. Crush shows at most one row per workstream, taken from its coordinating conversation, never one per helper session. When a workstream sent more than one update since the last report, Crush joins their Just done lines and takes the other cells from the newest.
 

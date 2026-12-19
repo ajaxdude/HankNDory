@@ -28,7 +28,7 @@ Waypoints, formerly called legs, are milestones reached with a demo. Call the wo
 - **Committed course:** run Gill's checks on the new section, then one review of Steps 6 and 7 scoped to that waypoint, reading the rest of the document for context, in the pace's reviewer layout: a scoped `dory-pass`, or separate reviewers at careful pace. Its critic rounds follow Step 6's limit for a waypoint. Build once the review has no blocking finding, Step 7 says `READY`, and the waypoint is approved as "Pick the pace" says: by the charter at light or fast pace, otherwise explicitly by the user. Record the approval under Human approval with the waypoint's name. A waypoint that touches anything under "Always standard" needs the charter to name that item, or the user's explicit approval of that waypoint.
 - **Reversible course:** Hank starts building at once, at every pace, on a branch that is not shared or default, from the Map's line for the waypoint and its acceptance criteria. When the waypoint is built, Gill writes its section as built, and Bruce's code review checks the code against it and the Map. The Map's approval covers it while it stays inside the Map's contracts and the charter.
 
-Nothing merges into a shared or default branch, or deploys, until the Map is approved, the waypoint's sea trials (acceptance tests) pass, and its Step 9 review is clean. Merging stays reserved unless the charter delegates it.
+Nothing merges into a shared or default branch, or deploys, until the Map is approved, the waypoint's tests trials (acceptance tests) pass, and its Step 9 review is clean. Merging stays reserved unless the charter delegates it.
 
 When a waypoint is reached, shrink its section to what later waypoints rely on, and move the rest to the Ship's Log, except decisions, which stay in the Decision log, so the document stays within the "Length limit". A design that never defined milestones counts as one waypoint on a committed course, unless `Status` records otherwise.
 
@@ -36,7 +36,7 @@ When a waypoint is reached, shrink its section to what later waypoints rely on, 
 
 ## A change with only reversible courses
 
-When every waypoint is on a reversible course, the Map is short: Product contract for user-facing work, Problem, Goals and non-goals, Requirements and acceptance criteria, and the contracts others rely on, with every other section "Not applicable yet". No Dory pass runs before building. Building and Ray's sea trials start at once. Once built, Gill completes the document as built, and one `dory-pass` under light-pace rules reviews it while Bruce reviews the code, at the same time. Approval then comes after building and approves merging, given by the user, or by the charter at light or fast pace.
+When every waypoint is on a reversible course, the Map is short: Product contract for user-facing work, Problem, Goals and non-goals, Requirements and acceptance criteria, and the contracts others rely on, with every other section "Not applicable yet". No Dory pass runs before building. Building and Ray's tests trials start at once. Once built, Gill completes the document as built, and one `dory-pass` under light-pace rules reviews it while Bruce reviews the code, at the same time. Approval then comes after building and approves merging, given by the user, or by the charter at light or fast pace.
 
 This is the default for a greenfield user-facing product whose first waypoint is a playable slice. Running a full document gate before that slice exists is a method violation, not rigor.
 
@@ -49,14 +49,14 @@ For user-facing work, Waypoint 0 is the playable slice built from the product co
 - Write its design as built after it exists.
 - Only after the slice is accepted does the Map detail the internals.
 
-A demo is part of the waypoint's seaworthy checklist. A waypoint without a URL, screenshot, recording, or runnable file is not done, even when every test is green.
+A demo is part of the waypoint's go/nogo checklist. A waypoint without a URL, screenshot, recording, or runnable file is not done, even when every test is green.
 
-## The seaworthy checklist
+## The go/nogo checklist
 
-The seaworthy checklist (Definition of Done) is one list, shared by every waypoint. A waypoint is done only when every line holds, at the commit that merges:
+The go/nogo checklist (Definition of Done) is one list, shared by every waypoint. A waypoint is done only when every line holds, at the commit that merges:
 
-- Ray's sea trials (acceptance tests) pass, and every Verify ID in the waypoint has its named test;
-- the hull inspection (Step 9) is clean;
+- Ray's tests trials (acceptance tests) pass, and every Verify ID in the waypoint has its named test;
+- the inspection (Step 9) is clean;
 - the demo runs: its command, or for user-facing work its demo artifact, as the Demo plan names it;
 - the Ship's Log has the waypoint's entry;
 - the wake trail is whole for every requirement the waypoint serves.
@@ -72,8 +72,8 @@ The hazard chart (risk register) is the Risks and mitigations section of the Map
 - its trigger: the observable sign that it is happening, such as a failing check, a measure crossing a bound, or a date passing;
 - the mitigation, or the reason the risk is accepted.
 
-A sounding that ends without an answer adds a hazard. Marlin checks the triggers at each wake-up; a triggered hazard goes to its owner, into the next watch report, and, when its mitigation needs a reserved decision, into the digest. Remove a hazard once it can no longer happen, and say why in the Decision log.
+A sounding that ends without an answer adds a hazard. Marlin checks the triggers at each wake-up; a triggered hazard goes to its owner, into the next status update, and, when its mitigation needs a reserved decision, into the digest. Remove a hazard once it can no longer happen, and say why in the Decision log.
 
 ## The wake trail
 
-The wake trail (traceability) is the path from each requirement to the proof that it works: requirement `R<n>`, the design element that serves it, Ray's test named with its Verify ID `V<n>.<m>`, and the demo that exercises it. It uses the IDs the requirement format already gives; there is no separate matrix to maintain. Hank names the Verify IDs each change serves in the Ship's Log, and the Demo plan names the Verify IDs each demo exercises. A requirement whose trail breaks, for example a Verify ID with no test or a test no demo exercises, is a hull-inspection finding.
+The wake trail (traceability) is the path from each requirement to the proof that it works: requirement `R<n>`, the design element that serves it, Ray's test named with its Verify ID `V<n>.<m>`, and the demo that exercises it. It uses the IDs the requirement format already gives; there is no separate matrix to maintain. Hank names the Verify IDs each change serves in the Ship's Log, and the Demo plan names the Verify IDs each demo exercises. A requirement whose trail breaks, for example a Verify ID with no test or a test no demo exercises, is an inspection finding.

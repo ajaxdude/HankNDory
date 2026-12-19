@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.26 (2026-12-18)
+
+- **Plainer names.** The sea trials are now the tests trials, the hull inspection is the inspection, the watch report is the status update, the tide window is the timebox, and the seaworthy checklist is the go/nogo checklist. Rules are unchanged.
+- **Compare with four methods.** The comparison table has Agile, Waterfall, Shape Up and Elephant-Goldfish columns, each cell from a cited source.
+
 ## 2.25 (2026-12-18)
 
 - **Keep under the load line (WIP limit).** No new design draft or waypoint starts while the charter's number of finished pieces wait for review; the default is 2.
