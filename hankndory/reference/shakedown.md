@@ -22,3 +22,9 @@ any harness change, compare measured results from comparable runs against a
 test written down before the run. A retro can suggest an experiment; it does
 not prove the change works. Do not edit the brief, rewrite a failed attempt,
 or loosen a check just to pass.
+
+When replaying, use the events in their recorded order within each run. Keep
+the archived evidence unchanged and point each comparison to its source. State
+which measures are unavailable: for example, a timed first reply does not
+show that the model reused anything beyond its opening instructions. Compare
+only measures with evidence in both runs; never fill a missing result with zero.

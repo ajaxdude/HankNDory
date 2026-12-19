@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Keep replay comparisons grounded.** Preserve order within a run, cite the archived evidence, and separate missing measures from zero.
+
 ## 2.26 (2026-12-18)
 
 - **Plainer names.** The sea trials are now the tests trials, the hull inspection is the inspection, the watch report is the status update, the tide window is the timebox, and the seaworthy checklist is the go/nogo checklist. Rules are unchanged.
